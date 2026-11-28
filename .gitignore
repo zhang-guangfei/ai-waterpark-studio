@@ -1,0 +1,17 @@
+# Godot caches and local output
+.godot/
+.import/
+build/
+dist/
+# Blender backups
+*.blend1
+*.blend2
+# Remotion and Node.js
+node_modules/
+out/
+# Local secrets and operating system metadata
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
