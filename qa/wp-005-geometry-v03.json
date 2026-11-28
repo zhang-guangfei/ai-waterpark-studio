@@ -1,0 +1,759 @@
+{
+  "blender_version": "5.3.0",
+  "unit": "m",
+  "candidates": [
+    {
+      "spiral_turns": 2,
+      "horizontal_radius_m": 4.15,
+      "horizontal_length_m": 70.30043804959057,
+      "arc_length_m": 71.00321824127779,
+      "drop_m": 9.37,
+      "spiral_drop_each_turn_m": 4.127932416053775,
+      "spiral_slope_deg": 8.995763095970753,
+      "exit_slope_deg": 2.2906100426385296,
+      "max_abs_3d_curvature_m_inv": 0.2706512952769544,
+      "centerline_samples_west_of_tower_connection_x": 0,
+      "last_position_m": [
+        28.58909733666945,
+        -10.383541390590603,
+        0.6300000000000006
+      ],
+      "last_tangent": [
+        0.9992009587217893,
+        4.894673023214424e-16,
+        -0.039968038348871575
+      ],
+      "outlet_fits_west_landing_edge": true
+    },
+    {
+      "spiral_turns": 2.5,
+      "horizontal_radius_m": 4.15,
+      "horizontal_length_m": 83.33804756198822,
+      "arc_length_m": 83.91438692708066,
+      "drop_m": 9.369999999999997,
+      "spiral_drop_each_turn_m": 3.357315641775998,
+      "spiral_slope_deg": 7.336755012805549,
+      "exit_slope_deg": 2.2906100426385296,
+      "max_abs_3d_curvature_m_inv": 1.4468665958921416,
+      "centerline_samples_west_of_tower_connection_x": 43,
+      "last_position_m": [
+        12.998893307046886,
+        -11.310416125658154,
+        0.6300000000000017
+      ],
+      "last_tangent": [
+        0.9992009587217893,
+        4.894673023214424e-16,
+        -0.039968038348871575
+      ],
+      "outlet_fits_west_landing_edge": false
+    }
+  ],
+  "bounds_m": [
+    [
+      12.0,
+      -14.5800962,
+      0.0
+    ],
+    [
+      28.6178741,
+      -3.6199999,
+      10.7200003
+    ]
+  ],
+  "entry_pose_error_m": 0.0,
+  "entry_tangent_error_deg": 0.0,
+  "entry_raycast_clear_width_m": 1.739999771118164,
+  "entry_lateral_reserve_each_side_m": [
+    0.019999980926513672,
+    0.019999980926513672
+  ],
+  "tower_floor_actual_z_m": 10.0,
+  "formal_tower_meshes": 250,
+  "interface_floor_vertices_m": {
+    "first": [
+      12.0,
+      -5.4000001,
+      10.0
+    ],
+    "last": [
+      28.589098,
+      -10.3835411,
+      0.63
+    ]
+  },
+  "measured_inner_width_range_m": [
+    1.4999978691339493,
+    1.50000180862844
+  ],
+  "measured_outer_width_range_m": [
+    1.6999983340501785,
+    1.7000030064955354
+  ],
+  "measured_bottom_thickness_range_m": [
+    0.11999948672018945,
+    0.12000055802448628
+  ],
+  "measured_wall_height_range_m": [
+    0.719999497756362,
+    0.7200007699429989
+  ],
+  "max_swept_floor_center_error_m": 0.0,
+  "profile_vertices": 32,
+  "rings": 686,
+  "quad_sweep_fold_margin": 0.769600250531603,
+  "max_sample_step_m": 0.14433333333333387,
+  "convergence": {
+    "length_delta_m": 7.858602657506708e-12,
+    "end_delta_m": 6.999750371582216e-07,
+    "mesh_floor_polyline_length_m": 71.00181100664943
+  },
+  "lowest_sampled_headroom": {
+    "clearance_m": 3.4221661396026613,
+    "path_s_m": 61.8097597315426,
+    "lateral_m": -0.55,
+    "floor_position_m": [
+      20.3401241,
+      -7.0248852,
+      1.0254699
+    ],
+    "hit_position_m": [
+      20.3401241,
+      -7.0248852,
+      4.4476361
+    ],
+    "overhead_mesh": "WP006_Ring_01_02_Brace"
+  },
+  "overhead_hits": 1706,
+  "clearance_rays": 3430,
+  "clearance_offsets_m": [
+    -0.55,
+    -0.34,
+    0,
+    0.34,
+    0.55
+  ],
+  "intended_tower_contacts_triangle_pairs": {
+    "Tower_Top_Deck": 8
+  },
+  "saddle_contact_face_pairs": {
+    "WP006_Entry_01_01_Saddle": 10,
+    "WP006_Ring_06_01_Saddle": 12,
+    "WP006_Ring_06_02_Saddle": 12,
+    "WP006_Ring_05_01_Saddle": 12,
+    "WP006_Ring_05_02_Saddle": 14,
+    "WP006_Ring_04_01_Saddle": 12,
+    "WP006_Ring_04_02_Saddle": 12,
+    "WP006_Entry_02_01_Saddle": 12,
+    "WP006_Ring_01_01_Saddle": 12,
+    "WP006_Ring_01_02_Saddle": 12,
+    "WP006_Ring_03_01_Saddle": 14,
+    "WP006_Ring_03_02_Saddle": 14,
+    "WP006_Ring_02_01_Saddle": 12,
+    "WP006_Exit_01_01_Saddle": 10,
+    "WP006_Ring_02_02_Saddle": 12,
+    "WP006_Exit_03_01_Saddle": 12,
+    "WP006_Exit_02_01_Saddle": 12
+  },
+  "unexpected_support_tower_pairs": [],
+  "non_neighbor_shell_collisions": [],
+  "ground_contact_support_part_count": 76,
+  "footings": [
+    {
+      "name": "WP006_Ring_01_Footing",
+      "bounds_m": [
+        [
+          18.9890881,
+          -8.3754435,
+          0.0
+        ],
+        [
+          19.7890873,
+          -7.5754437,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Ring_02_Footing",
+      "bounds_m": [
+        [
+          19.5327454,
+          -10.6411295,
+          0.0
+        ],
+        [
+          20.3327446,
+          -9.8411303,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Ring_03_Footing",
+      "bounds_m": [
+        [
+          17.842432,
+          -12.244792,
+          0.0
+        ],
+        [
+          18.6424313,
+          -11.4447927,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Ring_04_Footing",
+      "bounds_m": [
+        [
+          15.6084633,
+          -11.5827713,
+          0.0
+        ],
+        [
+          16.4084625,
+          -10.7827721,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Ring_05_Footing",
+      "bounds_m": [
+        [
+          15.0648069,
+          -9.3170853,
+          0.0
+        ],
+        [
+          15.8648062,
+          -8.517086,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Ring_06_Footing",
+      "bounds_m": [
+        [
+          16.7551193,
+          -7.7134233,
+          0.0
+        ],
+        [
+          17.5551186,
+          -6.9134231,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Entry_01_Footing",
+      "bounds_m": [
+        [
+          14.1000004,
+          -4.4200001,
+          0.0
+        ],
+        [
+          14.8999996,
+          -3.6199999,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Entry_02_Footing",
+      "bounds_m": [
+        [
+          16.9198055,
+          -4.4227505,
+          0.0
+        ],
+        [
+          17.7198048,
+          -3.6227503,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Exit_01_Footing",
+      "bounds_m": [
+        [
+          22.9065437,
+          -7.7698646,
+          0.0
+        ],
+        [
+          23.706543,
+          -6.9698644,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Exit_02_Footing",
+      "bounds_m": [
+        [
+          24.6744537,
+          -9.2290688,
+          0.0
+        ],
+        [
+          25.474453,
+          -8.4290695,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "WP006_Exit_03_Footing",
+      "bounds_m": [
+        [
+          26.1076431,
+          -9.6367636,
+          0.0
+        ],
+        [
+          26.9076424,
+          -8.8367643,
+          0.16
+        ]
+      ]
+    }
+  ],
+  "support_layout": [
+    {
+      "id": "WP006_Ring_01",
+      "column_xy_m": [
+        19.3890877,
+        -7.9754438
+      ],
+      "bearing_arc_stations_m": [
+        9.12228,
+        35.52222
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 8.87052
+    },
+    {
+      "id": "WP006_Ring_02",
+      "column_xy_m": [
+        19.932745,
+        -10.2411299
+      ],
+      "bearing_arc_stations_m": [
+        13.52227,
+        39.92221
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 8.18253
+    },
+    {
+      "id": "WP006_Ring_03",
+      "column_xy_m": [
+        18.2424316,
+        -11.8447924
+      ],
+      "bearing_arc_stations_m": [
+        17.92226,
+        44.3222
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 7.49454
+    },
+    {
+      "id": "WP006_Ring_04",
+      "column_xy_m": [
+        16.0084629,
+        -11.1827717
+      ],
+      "bearing_arc_stations_m": [
+        22.32225,
+        48.72219
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 6.80655
+    },
+    {
+      "id": "WP006_Ring_05",
+      "column_xy_m": [
+        15.4648066,
+        -8.9170856
+      ],
+      "bearing_arc_stations_m": [
+        26.72224,
+        53.12218
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 6.11857
+    },
+    {
+      "id": "WP006_Ring_06",
+      "column_xy_m": [
+        17.1551189,
+        -7.3134232
+      ],
+      "bearing_arc_stations_m": [
+        31.12223,
+        57.52217
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 5.43058
+    },
+    {
+      "id": "WP006_Entry_01",
+      "column_xy_m": [
+        14.5,
+        -4.02
+      ],
+      "bearing_arc_stations_m": [
+        2.50005
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 9.65694
+    },
+    {
+      "id": "WP006_Entry_02",
+      "column_xy_m": [
+        17.3198051,
+        -4.0227504
+      ],
+      "bearing_arc_stations_m": [
+        5.30906
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 9.45186
+    },
+    {
+      "id": "WP006_Exit_01",
+      "column_xy_m": [
+        23.3065434,
+        -7.3698645
+      ],
+      "bearing_arc_stations_m": [
+        64.29786
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 0.563
+    },
+    {
+      "id": "WP006_Exit_02",
+      "column_xy_m": [
+        25.0744534,
+        -8.8290691
+      ],
+      "bearing_arc_stations_m": [
+        66.79986
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 0.463
+    },
+    {
+      "id": "WP006_Exit_03",
+      "column_xy_m": [
+        26.5076427,
+        -9.236764
+      ],
+      "bearing_arc_stations_m": [
+        68.8515
+      ],
+      "ground_z_m": 0,
+      "column_cap_z_m": 0.381
+    }
+  ],
+  "mesh_count": 77,
+  "triangle_count": 44812,
+  "triangles_by_object": {
+    "WP005_Continuous_Channel": 43900,
+    "WP006_Ring_01_Footing": 12,
+    "WP006_Ring_01_Column": 12,
+    "WP006_Ring_01_01_Saddle": 12,
+    "WP006_Ring_01_01_Crossbeam": 12,
+    "WP006_Ring_01_01_Brace": 12,
+    "WP006_Ring_01_02_Saddle": 12,
+    "WP006_Ring_01_02_Crossbeam": 12,
+    "WP006_Ring_01_02_Brace": 12,
+    "WP006_Ring_02_Footing": 12,
+    "WP006_Ring_02_Column": 12,
+    "WP006_Ring_02_01_Saddle": 12,
+    "WP006_Ring_02_01_Crossbeam": 12,
+    "WP006_Ring_02_01_Brace": 12,
+    "WP006_Ring_02_02_Saddle": 12,
+    "WP006_Ring_02_02_Crossbeam": 12,
+    "WP006_Ring_02_02_Brace": 12,
+    "WP006_Ring_03_Footing": 12,
+    "WP006_Ring_03_Column": 12,
+    "WP006_Ring_03_01_Saddle": 12,
+    "WP006_Ring_03_01_Crossbeam": 12,
+    "WP006_Ring_03_01_Brace": 12,
+    "WP006_Ring_03_02_Saddle": 12,
+    "WP006_Ring_03_02_Crossbeam": 12,
+    "WP006_Ring_03_02_Brace": 12,
+    "WP006_Ring_04_Footing": 12,
+    "WP006_Ring_04_Column": 12,
+    "WP006_Ring_04_01_Saddle": 12,
+    "WP006_Ring_04_01_Crossbeam": 12,
+    "WP006_Ring_04_01_Brace": 12,
+    "WP006_Ring_04_02_Saddle": 12,
+    "WP006_Ring_04_02_Crossbeam": 12,
+    "WP006_Ring_04_02_Brace": 12,
+    "WP006_Ring_05_Footing": 12,
+    "WP006_Ring_05_Column": 12,
+    "WP006_Ring_05_01_Saddle": 12,
+    "WP006_Ring_05_01_Crossbeam": 12,
+    "WP006_Ring_05_01_Brace": 12,
+    "WP006_Ring_05_02_Saddle": 12,
+    "WP006_Ring_05_02_Crossbeam": 12,
+    "WP006_Ring_05_02_Brace": 12,
+    "WP006_Ring_06_Footing": 12,
+    "WP006_Ring_06_Column": 12,
+    "WP006_Ring_06_01_Saddle": 12,
+    "WP006_Ring_06_01_Crossbeam": 12,
+    "WP006_Ring_06_01_Brace": 12,
+    "WP006_Ring_06_02_Saddle": 12,
+    "WP006_Ring_06_02_Crossbeam": 12,
+    "WP006_Ring_06_02_Brace": 12,
+    "WP006_Entry_01_Footing": 12,
+    "WP006_Entry_01_Column": 12,
+    "WP006_Entry_01_01_Saddle": 12,
+    "WP006_Entry_01_01_Crossbeam": 12,
+    "WP006_Entry_01_01_Brace": 12,
+    "WP006_Entry_02_Footing": 12,
+    "WP006_Entry_02_Column": 12,
+    "WP006_Entry_02_01_Saddle": 12,
+    "WP006_Entry_02_01_Crossbeam": 12,
+    "WP006_Entry_02_01_Brace": 12,
+    "WP006_Exit_01_Footing": 12,
+    "WP006_Exit_01_Column": 12,
+    "WP006_Exit_01_01_Saddle": 12,
+    "WP006_Exit_01_01_Crossbeam": 12,
+    "WP006_Exit_02_Footing": 12,
+    "WP006_Exit_02_Column": 12,
+    "WP006_Exit_02_01_Saddle": 12,
+    "WP006_Exit_02_01_Crossbeam": 12,
+    "WP006_Exit_03_Footing": 12,
+    "WP006_Exit_03_Column": 12,
+    "WP006_Exit_03_01_Saddle": 12,
+    "WP006_Exit_03_01_Crossbeam": 12,
+    "WP006_Core_Tie_01": 12,
+    "WP006_Core_Tie_02": 12,
+    "WP006_Core_Tie_03": 12,
+    "WP006_Core_Tie_04": 12,
+    "WP006_Core_Tie_05": 12,
+    "WP006_Core_Tie_06": 12
+  },
+  "used_materials": [
+    "WP005_concrete",
+    "WP005_footing",
+    "WP005_ivory",
+    "WP005_orange",
+    "WP005_pink",
+    "WP005_steel",
+    "WP005_yellow"
+  ],
+  "cameras": {
+    "01-overview-southeast": {
+      "position_m": [
+        39.0,
+        -43.0,
+        24.0
+      ],
+      "target_m": [
+        15.5,
+        -9.0,
+        4.650000095367432
+      ],
+      "projection": "ORTHO",
+      "ortho_width_m": 43.5,
+      "focal_mm": null
+    },
+    "02-overview-northeast": {
+      "position_m": [
+        36.0,
+        24.0,
+        21.0
+      ],
+      "target_m": [
+        15.600000381469727,
+        -8.800000190734863,
+        4.550000190734863
+      ],
+      "projection": "ORTHO",
+      "ortho_width_m": 43.5,
+      "focal_mm": null
+    },
+    "03-front-south": {
+      "position_m": [
+        15.600000381469727,
+        -62.0,
+        6.199999809265137
+      ],
+      "target_m": [
+        15.600000381469727,
+        -9.0,
+        6.199999809265137
+      ],
+      "projection": "ORTHO",
+      "ortho_width_m": 34.5,
+      "focal_mm": null
+    },
+    "04-side-east": {
+      "position_m": [
+        64.0,
+        -9.5,
+        6.300000190734863
+      ],
+      "target_m": [
+        17.0,
+        -9.5,
+        6.300000190734863
+      ],
+      "projection": "ORTHO",
+      "ortho_width_m": 34,
+      "focal_mm": null
+    },
+    "05-top": {
+      "position_m": [
+        16.5,
+        -10.5,
+        48.0
+      ],
+      "target_m": [
+        16.5,
+        -10.5,
+        0.0
+      ],
+      "projection": "ORTHO",
+      "ortho_width_m": 39.5,
+      "focal_mm": null
+    },
+    "06-tower-inlet": {
+      "position_m": [
+        14.600000381469727,
+        -2.0,
+        12.449999809265137
+      ],
+      "target_m": [
+        12.100000381469727,
+        -5.400000095367432,
+        10.479999542236328
+      ],
+      "projection": "PERSP",
+      "ortho_width_m": null,
+      "focal_mm": 37
+    },
+    "07-spiral-clearance": {
+      "position_m": [
+        24.799999237060547,
+        -23.200000762939453,
+        5.800000190734863
+      ],
+      "target_m": [
+        17.100000381469727,
+        -9.300000190734863,
+        5.349999904632568
+      ],
+      "projection": "ORTHO",
+      "ortho_width_m": 15.5,
+      "focal_mm": null
+    },
+    "08-section-and-support": {
+      "position_m": [
+        33.400001525878906,
+        -11.600000381469727,
+        1.9800000190734863
+      ],
+      "target_m": [
+        26.299999237060547,
+        -10.5,
+        1.100000023841858
+      ],
+      "projection": "PERSP",
+      "ortho_width_m": null,
+      "focal_mm": 40
+    },
+    "09-outlet-and-landing": {
+      "position_m": [
+        40.0,
+        -25.0,
+        11.199999809265137
+      ],
+      "target_m": [
+        29.600000381469727,
+        -13.399999618530273,
+        0.8999999761581421
+      ],
+      "projection": "ORTHO",
+      "ortho_width_m": 23,
+      "focal_mm": null
+    },
+    "10-on-slide-eye": {
+      "position_m": [
+        19.169862747192383,
+        -5.697179794311523,
+        10.179149627685547
+      ],
+      "target_m": [
+        21.784765243530273,
+        -8.851977348327637,
+        9.075624465942383
+      ],
+      "projection": "PERSP",
+      "ortho_width_m": null,
+      "focal_mm": 22
+    }
+  },
+  "render_engine": "BLENDER_WORKBENCH",
+  "render_resolution": [
+    1440,
+    900
+  ],
+  "issue_candidates": [],
+  "reimport": {
+    "scene": "WP005_GLB_Reimport",
+    "objects": 79,
+    "mesh_count": 77,
+    "triangles": 44812,
+    "bounds_m": [
+      [
+        12.0,
+        -14.580096244812012,
+        0.0
+      ],
+      [
+        28.617874145507812,
+        -3.619999885559082,
+        10.720000267028809
+      ]
+    ],
+    "raw_gltf_markers": {
+      "slide_start": {
+        "translation": [
+          12,
+          10,
+          5.400000095367432
+        ],
+        "rotation": null
+      },
+      "slide_end": {
+        "translation": [
+          28.58909797668457,
+          0.6299999952316284,
+          10.383541107177734
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.019988013431429863,
+          0.9998002052307129
+        ]
+      }
+    },
+    "material_count": 7,
+    "bytes": 1149724
+  }
+}

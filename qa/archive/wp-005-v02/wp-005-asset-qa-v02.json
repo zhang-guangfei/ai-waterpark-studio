@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [
+    "WP005_Continuous_Channel: ~17.4% UV overlap (ok only if mirrored/stacked on purpose; bakes break)"
+  ],
+  "ground_z": 0.0,
+  "zfighting": [],
+  "floating": [],
+  "back_to_back": []
+}
