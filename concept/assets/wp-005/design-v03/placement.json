@@ -1,0 +1,163 @@
+{
+  "asset_id": "WP-005",
+  "revision": "V03",
+  "status": "producer-approved-model-v03",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south",
+  "path_length_m": 71.00321824,
+  "point_count": 686,
+  "interfaces": {
+    "slide_start": {
+      "blender_local_m": [
+        12,
+        -5.4000001,
+        10
+      ],
+      "blender_forward": [
+        1,
+        0,
+        0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        12,
+        10,
+        5.4000001
+      ],
+      "godot_local_forward": [
+        1,
+        0,
+        0
+      ],
+      "godot_local_up": [
+        0,
+        1,
+        0
+      ],
+      "planned_godot_world_m": [
+        22,
+        10,
+        15.3999996
+      ],
+      "floor_or_target_datum_m": 10,
+      "inside_width_m": 1.5,
+      "export_in_glb": true,
+      "mate": "M-001/slide_entry",
+      "outside_width_m": 1.7,
+      "tower_opening_width_m": 1.74
+    },
+    "slide_end": {
+      "blender_local_m": [
+        28.589098,
+        -10.3835411,
+        0.63
+      ],
+      "blender_forward": [
+        0.9992009,
+        0,
+        -0.039968
+      ],
+      "blender_up": [
+        0.039968,
+        0,
+        0.9992009
+      ],
+      "godot_local_m": [
+        28.589098,
+        0.63,
+        10.3835411
+      ],
+      "godot_local_forward": [
+        0.9992009,
+        -0.039968,
+        0
+      ],
+      "godot_local_up": [
+        0.039968,
+        0.9992009,
+        0
+      ],
+      "planned_godot_world_m": [
+        38.5890961,
+        0.63,
+        20.3835411
+      ],
+      "floor_or_target_datum_m": 0.63,
+      "inside_width_m": 1.5,
+      "export_in_glb": true,
+      "outlet_water_datum_m": 0,
+      "outer_width_m": 1.7
+    },
+    "landing_target": {
+      "blender_local_m": [
+        31.2390976,
+        -10.3835411,
+        0
+      ],
+      "blender_forward": [
+        1,
+        0,
+        0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        31.2390976,
+        0,
+        10.3835411
+      ],
+      "godot_local_forward": [
+        1,
+        0,
+        0
+      ],
+      "godot_local_up": [
+        0,
+        1,
+        0
+      ],
+      "planned_godot_world_m": [
+        41.2390976,
+        0,
+        20.3835411
+      ],
+      "floor_or_target_datum_m": 0,
+      "inside_width_m": 1.5,
+      "export_in_glb": false,
+      "status": "QA target only; no trajectory or water simulation"
+    }
+  },
+  "qa": {
+    "arc_length_m": 71.00321824,
+    "horizontal_length_m": 70.30043805,
+    "point_count": 686,
+    "inner_width_m": [
+      1.4999978691339493,
+      1.50000180862844
+    ],
+    "outer_width_m": [
+      1.6999983340501785,
+      1.7000030064955354
+    ],
+    "wall_height_m": [
+      0.719999497756362,
+      0.7200007699429989
+    ],
+    "min_sampled_headroom_m": 3.4221661396026613,
+    "asset_qa_pass": true,
+    "errors": 0,
+    "warnings": 0,
+    "ground_contact_support_parts": 76
+  },
+  "model_files": [
+    "assets/blender/wp-005-slide-blockout-v03.blend",
+    "assets/exports/wp-005-slide-blockout-v03.glb"
+  ]
+}
