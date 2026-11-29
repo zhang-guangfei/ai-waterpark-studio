@@ -1,0 +1,474 @@
+{
+  "schema": "asset-graybox-draft-v03",
+  "asset_id": "WP-007",
+  "status": "unconfirmed",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south",
+  "source": "全景概念图-v02.png; historical parameter records; candidates not approved",
+  "name": "泳池本体",
+  "observed": "全景可见滑道落水处两条短低墙与相邻主池，落水区开口关系需对照；台阶位于其近侧旁边。",
+  "unknown": "遮挡部分、净尺寸、分隔墙高度与端点；24×12m试算不冻结。",
+  "variants": {
+    "old": [
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          55.76,
+          3.24,
+          25.76,
+          -1.68,
+          -1.5
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          55.76,
+          3.24,
+          8.85,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          55.76,
+          19.15,
+          25.76,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          38.15,
+          55.76,
+          8.85,
+          19.15,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          38.15,
+          8.85,
+          9.15,
+          -1.68,
+          0.22
+        ],
+        "color": 14272164,
+        "part": "divider"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          38.15,
+          18.85,
+          19.15,
+          -1.68,
+          0.22
+        ],
+        "color": 14272164,
+        "part": "divider"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          37.85,
+          38.15,
+          9.15,
+          18.85,
+          -1.68,
+          0.22
+        ],
+        "color": 14272164,
+        "part": "divider"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          37.85,
+          9.15,
+          18.85,
+          -1.68,
+          -1.5
+        ],
+        "color": 7392216,
+        "part": "landing-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          56,
+          3,
+          3.24,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          55.76,
+          56,
+          3.24,
+          25.76,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.9,
+          25.76,
+          26,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          34.9,
+          56,
+          25.76,
+          26,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.24,
+          3.24,
+          16.1,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.24,
+          18.2,
+          25.76,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      }
+    ],
+    "concept": [
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          51.6,
+          4.4,
+          15.6,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          34.55,
+          51.6,
+          4.4,
+          15.6,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          34.55,
+          4.4,
+          7.583541,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          34.55,
+          13.183541,
+          15.6,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          34.55,
+          7.583541,
+          7.883541,
+          -1.53,
+          0.22
+        ],
+        "color": 14272164,
+        "part": "divider"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          34.55,
+          12.883541,
+          13.183541,
+          -1.53,
+          0.22
+        ],
+        "color": 14272164,
+        "part": "divider"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          34.4,
+          7.883541,
+          12.883541,
+          -1.38,
+          -1.2
+        ],
+        "color": 7392216,
+        "part": "landing-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          52,
+          4,
+          4.4,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          51.6,
+          52,
+          4.4,
+          15.6,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          29,
+          15.6,
+          16,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          33.2,
+          52,
+          15.6,
+          16,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.4,
+          4.4,
+          15.6,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      }
+    ],
+    "sheet": [
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          51.6,
+          4.4,
+          15.6,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          34.55,
+          51.6,
+          4.4,
+          15.6,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          34.25,
+          34.55,
+          4.4,
+          15.6,
+          -1.53,
+          0.22
+        ],
+        "color": 14272164,
+        "part": "divider"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          34.4,
+          7.883541,
+          12.883541,
+          -1.38,
+          -1.2
+        ],
+        "color": 7392216,
+        "part": "landing-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          52,
+          4,
+          4.4,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          51.6,
+          52,
+          4.4,
+          15.6,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          29,
+          15.6,
+          16,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          33.2,
+          52,
+          15.6,
+          16,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.4,
+          4.4,
+          15.6,
+          -1.53,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      }
+    ]
+  }
+}

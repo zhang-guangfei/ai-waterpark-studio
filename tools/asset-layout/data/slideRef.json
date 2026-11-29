@@ -1,0 +1,115 @@
+{
+  "schema": "asset-graybox-draft-v03",
+  "asset_id": "slideRef",
+  "status": "unconfirmed",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south",
+  "source": "全景概念图-v02.png; historical parameter records; candidates not approved",
+  "name": "冻结接口标记",
+  "observed": "来自已交付接口数值，非滑道正式资产。",
+  "unknown": "模型碰撞未复测。",
+  "variants": {
+    "old": [
+      {
+        "kind": "rod",
+        "a": [
+          12,
+          10,
+          5.4
+        ],
+        "b": [
+          14,
+          10,
+          5.4
+        ],
+        "r": 0.12,
+        "color": 15306791,
+        "part": "body"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          28.589098,
+          0.63,
+          10.3835411
+        ],
+        "b": [
+          31.239098,
+          0,
+          10.3835411
+        ],
+        "r": 0.09,
+        "color": 15306791,
+        "part": "body"
+      }
+    ],
+    "concept": [
+      {
+        "kind": "rod",
+        "a": [
+          12,
+          10,
+          5.4
+        ],
+        "b": [
+          14,
+          10,
+          5.4
+        ],
+        "r": 0.12,
+        "color": 15306791,
+        "part": "body"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          28.589098,
+          0.63,
+          10.3835411
+        ],
+        "b": [
+          31.239098,
+          0,
+          10.3835411
+        ],
+        "r": 0.09,
+        "color": 15306791,
+        "part": "body"
+      }
+    ],
+    "sheet": [
+      {
+        "kind": "rod",
+        "a": [
+          12,
+          10,
+          5.4
+        ],
+        "b": [
+          14,
+          10,
+          5.4
+        ],
+        "r": 0.12,
+        "color": 15306791,
+        "part": "body"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          28.589098,
+          0.63,
+          10.3835411
+        ],
+        "b": [
+          31.239098,
+          0,
+          10.3835411
+        ],
+        "r": 0.09,
+        "color": 15306791,
+        "part": "body"
+      }
+    ]
+  }
+}

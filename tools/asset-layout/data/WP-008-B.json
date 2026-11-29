@@ -1,0 +1,160 @@
+{
+  "schema": "asset-graybox-draft-v03",
+  "asset_id": "WP-008-B",
+  "status": "unconfirmed",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south",
+  "source": "全景概念图-v02.png; historical parameter records; candidates not approved",
+  "name": "独立落水回程",
+  "observed": "全景没有清楚显示旧V03的西岸11级楼梯。",
+  "unknown": "原双路线要求仍有效；候选未布置不等于删除，需验证出口路线。",
+  "variants": {
+    "old": [
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.36,
+          16.1,
+          18.2,
+          -1.55,
+          0.15
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.36,
+          28.72,
+          16.1,
+          18.2,
+          -1.55,
+          0
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.72,
+          29.08,
+          16.1,
+          18.2,
+          -1.55,
+          -0.15
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          29.08,
+          29.44,
+          16.1,
+          18.2,
+          -1.55,
+          -0.29999999999999993
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          29.44,
+          29.8,
+          16.1,
+          18.2,
+          -1.55,
+          -0.44999999999999996
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          29.8,
+          30.16,
+          16.1,
+          18.2,
+          -1.55,
+          -0.6
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          30.16,
+          30.52,
+          16.1,
+          18.2,
+          -1.55,
+          -0.7499999999999999
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          30.52,
+          30.88,
+          16.1,
+          18.2,
+          -1.55,
+          -0.9
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          30.88,
+          31.24,
+          16.1,
+          18.2,
+          -1.55,
+          -1.05
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          31.24,
+          31.6,
+          16.1,
+          18.2,
+          -1.55,
+          -1.2
+        ],
+        "color": 13751771,
+        "part": "steps"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          31.6,
+          31.96,
+          16.1,
+          18.2,
+          -1.55,
+          -1.35
+        ],
+        "color": 13751771,
+        "part": "steps"
+      }
+    ],
+    "concept": [],
+    "sheet": []
+  }
+}
