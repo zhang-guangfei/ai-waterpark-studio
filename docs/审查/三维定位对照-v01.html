@@ -88,7 +88,7 @@ const panels=[
   {el:document.getElementById("rightView"),caption:document.getElementById("rightCaption"),side:"right"}
 ];
 let mode="tower",view="iso",instances=[];
-function mat(color,opacity=1,wireframe=false){return new THREE.MeshStandardMaterial({color,transparent:opacity<1,opacity,roughness:.78,metalness:color===palette.ladder?.55:0,wireframe});}
+function mat(color,opacity=1,wireframe=false){return new THREE.MeshStandardMaterial({color,transparent:opacity<1,opacity,roughness:.78,metalness:color===palette.ladder?0.55:0,wireframe});}
 function box(scene,x,y,z,sx,sy,sz,color,opacity=1){
   const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color,opacity));
   m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;
@@ -190,9 +190,9 @@ function buildPool(side){
     // Independent basin nested inside the notch.
     box(scene,(dx(28.207)+dx(38.029))/2,-1.5,(dz(-18.966)+dz(-9.034))/2,9.822,.24,9.932,palette.landing,.92);
     // Three-sided U divider around the landing basin.
-    box(scene,5.05,-.55,dz(-19.0),9.9,1.9,.30,palette.wall);
-    box(scene,5.05,-.55,dz(-9.0),9.9,1.9,.30,palette.wall);
-    box(scene,10.0,-.55,11, .30,1.9,10,palette.wall);
+    box(scene,5.05,-.7025,dz(-19.0),9.9,1.705,.30,palette.wall);
+    box(scene,5.05,-.7025,dz(-9.0),9.9,1.705,.30,palette.wall);
+    box(scene,10.0,-.7025,11, .30,1.705,10,palette.wall);
     // Main 10-step stair, 0.15m rise / 0.38m tread.
     for(let i=0;i<10;i++){
       const top=.15-(i+1)*.15;
@@ -224,8 +224,8 @@ function buildPool(side){
     box(scene,23.8,.08,6,.4,.16,11.2,palette.edge);
     // Splash zone 6x5 and free-swim zone 16x12.
     box(scene,3.4,-1.2,6,6,.24,5,palette.landing,.95);
-    box(scene,14.7,-1.35,6,16,.24,11.2,palette.water,.95);
-    box(scene,14.7,-1.5,6,7.9,.24,11.2,palette.water,.95);
+    box(scene,14.7,-1.35,6,16,.24,12,palette.water,.95);
+    box(scene,14.7,-1.5,6,7.9,.24,12,palette.water,.95);
     // Straight divider: 0.30m thick; 0.50m above-water visual height pending datum confirmation.
     box(scene,6.55,-.35,6,.30,1.7,11.2,palette.wall);
     // Five broad entry steps, each 0.30m rise and 0.60m tread; 4m wide.
