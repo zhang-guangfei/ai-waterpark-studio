@@ -1,0 +1,143 @@
+{
+  "schema": "asset-graybox-v01",
+  "asset_id": "WP-015",
+  "status": "graybox-review-pending-v01",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south; placed at the existing WP-010 scale proxy location",
+  "source": "首区资产生产清单 V01；WP-010 已给出玩家身高1.75m、眼高1.60m的比例代理。",
+  "name": "正式体素角色",
+  "observed": "建立1.75m高的方块人形体积代理，用于角色占位、通行尺度和与设施的比例对照。",
+  "unknown": "不是正式角色设计；没有骨骼、动画、服装、面部、游泳姿态或游客变体；身宽和肢体比例仍是灰盒假设。",
+  "placement_state": "scale-anchor-shared-with-WP-010",
+  "dimension_status": "height-from-approved-scale-proxy; other proportions provisional",
+  "assumptions": [
+    "身高1.75m沿用WP-010比例代理",
+    "身宽、头身比和四肢比例仅为灰盒占位"
+  ],
+  "variants": {
+    "old": [],
+    "concept": [
+      {
+        "kind": "box",
+        "bounds": [
+          26.82,
+          26.98,
+          21.86,
+          22.14,
+          0,
+          0.12
+        ],
+        "color": 10134702,
+        "part": "feet-left"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          27.02,
+          27.18,
+          21.86,
+          22.14,
+          0,
+          0.12
+        ],
+        "color": 10134702,
+        "part": "feet-right"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          26.86,
+          26.98,
+          21.9,
+          22.1,
+          0.12,
+          0.75
+        ],
+        "color": 10134702,
+        "part": "left-leg"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          27.02,
+          27.14,
+          21.9,
+          22.1,
+          0.12,
+          0.75
+        ],
+        "color": 10134702,
+        "part": "right-leg"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          26.78,
+          27.22,
+          21.82,
+          22.18,
+          0.75,
+          1.3
+        ],
+        "color": 10134702,
+        "part": "torso"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          26.58,
+          26.78,
+          21.9,
+          22.1,
+          0.8,
+          1.28
+        ],
+        "color": 10134702,
+        "part": "left-arm"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          27.22,
+          27.42,
+          21.9,
+          22.1,
+          0.8,
+          1.28
+        ],
+        "color": 10134702,
+        "part": "right-arm"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          26.82,
+          27.18,
+          21.82,
+          22.18,
+          1.3,
+          1.75
+        ],
+        "color": 11845061,
+        "part": "head"
+      }
+    ]
+  },
+  "variant_roles": {
+    "concept": "全景还原灰盒 V01 · 待审核；不是白模、正式模型或已冻结设计"
+  },
+  "geometry_checks": {
+    "height_m": 1.75,
+    "reference_eye_height_m": 1.6,
+    "position": [
+      27,
+      0,
+      22
+    ]
+  },
+  "review_requirements": [
+    "与WP-010比例代理叠加对照",
+    "检查楼梯、栏杆、通道和扶梯净空",
+    "不得视为正式角色或动画资产"
+  ]
+}
