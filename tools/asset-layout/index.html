@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水上乐园 · 资产正交审查 V07</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 system-ui,sans-serif;color:#1b3044;background:#eef2f6}header,main{max-width:1400px;margin:auto;padding:16px}h1{font-size:23px;margin:0}p{margin:6px 0}section{background:white;border:1px solid #cad6e2;border-radius:10px;padding:12px;margin:10px 0}label{display:inline-block;margin:4px 12px 4px 0}select,button{font:inherit;padding:7px 10px;border:1px solid #9bacbd;border-radius:6px;background:white;color:#18354e}button{cursor:pointer}button:disabled{opacity:.5}#views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.view{min-width:0;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden}.view canvas{display:block;width:100%;height:auto}.view b{display:block;padding:5px 9px}#perspective{width:min(100%,780px)}#perspective canvas{width:100%;height:auto;display:block}#status{white-space:pre-wrap;color:#934b10}small{color:#536779}a{color:#175d99}@media(max-width:700px){#views{grid-template-columns:1fr}}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body><header><h1>全景还原 · 灰盒与白模审查 V07</h1><p>唯一视觉目标：已批准全景概念图 V02。灰盒验证空间与动线；白模在灰盒通过后验证资产结构和造型。当前WP-003楼梯与WP-004栏杆已有独立白模草案，均待验收。</p></header><main>
+<section><h2>唯一视觉基准</h2><p>所有旧结构图、灰盒和模型均向此图校正；看不清的背面、尺寸及接口列为待确认，不把历史展板当作另一设计目标。</p><details open><summary>查看全景概念图 V02</summary><img style="display:block;width:100%;max-width:1200px;height:auto;margin:8px auto" alt="已批准的全景概念图 V02" src="https://raw.githubusercontent.com/zhang-guangfei/ai-waterpark-studio/1d9ae8da4263924cd18418fbadb497f4ae2aa28c/concept/overview/%E5%85%A8%E6%99%AF%E6%A6%82%E5%BF%B5%E5%9B%BE-v02.png"></details></section>
+<section><label>版本 <select id="variant"><option value="concept">空间灰盒（塔楼V06／楼梯V05）</option><option value="whitebox">资产白模（WP-003／WP-004初稿）</option><option value="old">历史模型（仅对照偏差）</option></select></label><label>资产 <select id="asset"><option selected value="WP-002">WP-002 塔楼主体</option><option value="WP-003">WP-003 折返楼梯</option><option value="WP-004">WP-004 栏杆</option><option value="WP-007">WP-007 池体</option><option value="WP-008-A">WP-008-A 宽台阶</option><option value="WP-008-B">WP-008-B 独立回程（旧版）</option><option value="WP-008-C">WP-008-C 金属扶梯</option></select></label><label>子组件 <select id="part"><option value="all">完整单资产</option></select></label><label><input id="context" type="checkbox">显示邻接资产（仅检查关系）</label><button id="exportJson" disabled>导出灰盒定位 JSON</button><p id="notes"></p><p id="status">正在载入 Three.js；若失败请检查 CDN 及 WebGL。</p></section>
+<section><h2>灰盒／白模独立正交检查视图</h2><small>同一资产各视图共用相机目标及米制比例；正视从南看，东侧视从东看，顶视北上东右。当前资产均处于审查阶段，禁止正式设计导出；各视角仍独立显示。</small><div id="views"><div class="view" id="front"><b>南正视 <button data-save="front" disabled>保存 PNG</button></b></div><div class="view" id="side"><b>东侧视 <button data-save="side" disabled>保存 PNG</button></b></div><div class="view" id="top"><b>俯视 <button data-save="top" disabled>保存 PNG</button></b></div><div class="view" id="back"><b>北背视 <button data-save="back" disabled>保存 PNG</button></b></div><div class="view" id="west"><b>西侧视 <button data-save="west" disabled>保存 PNG</button></b></div></div></section>
+<section><h2>轴测关系参考</h2><div id="perspective"></div></section><section><b>尚未确认</b><p>原全景为透视图，不能直接推算世界朝向。制作人已确认楼梯V05。V06塔楼灰盒调整屋顶、柱体和平台支撑，WP-003新增独立无纹理白模初稿。塔楼接口、白模形体及全景同视角尚待审核，禁止正式设计导出。泳池候选的 24×12 米是试算外包；展板的 16×12 米净区与池沿及外包存在口径冲突。落水湾开口、宽台阶归属及独立上岸路线待制作人确认；不得据此直接重建 Blender。水面只作区域显示。历史模型仅从参数复现，不是原 GLB。</p></section></main>
+<script type="module">
+import * as T from "three";
+const $=id=>document.getElementById(id);
+const ids=["WP-002","WP-003","WP-004","WP-007","WP-008-A","WP-008-B","WP-008-C","slideRef"];
+const catalog={};
+const blockedAssets=new Set(["WP-002","WP-003","WP-004","WP-007","WP-008-A","WP-008-B","WP-008-C"]);
+async function loadData(){await Promise.all(ids.map(async id=>{const r=await fetch("./data/"+id+".json?v=07",{cache:"no-cache"});if(!r.ok)throw Error("asset JSON "+id+" HTTP "+r.status);catalog[id]=await r.json();}));}
+function data(v){return Object.fromEntries(ids.map(id=>[id,catalog[id].variants[v]||[]]));}
+const areas={towerAssembly:["WP-002","WP-003","WP-004"],poolAssembly:["WP-007","WP-008-A","WP-008-B","WP-008-C"]};
+const dirs={front:[0,0,1],side:[1,0,0],top:[0,1,0],back:[0,0,-1],west:[-1,0,0],perspective:[1,.85,1.15]};
+const names={front:"南正视 · X东向右 / Y高",side:"东侧视 · 北向右 / Y高",top:"俯视 · 北上东右",back:"北背视 · 西向右 / Y高",west:"西侧视 · 南向右 / Y高",perspective:"轴测关系"};
+let renderers={},latest=null,scene=null;
+function makeScene(g,selected,context,part){
+ const s=new T.Scene();s.background=new T.Color(0xf5f7f9);s.add(new T.HemisphereLight(0xffffff,0xa0a7b0,2));const sun=new T.DirectionalLight(0xffffff,2);sun.position.set(16,35,22);s.add(sun);
+ const bounds=new T.Box3();const isTower=selected.some(x=>areas.towerAssembly.includes(x));
+ for(const id of [...(isTower?areas.towerAssembly:areas.poolAssembly),"slideRef"]){
+  if(!selected.includes(id)&&!context)continue;
+  const group=new T.Group();group.name=id;s.add(group);
+  for(const p of g[id]){
+   if(selected.includes(id)&&part!=="all"&&p.part!==part)continue;
+   if(id==="slideRef"&&((isTower&&p.a[0]>20)||(!isTower&&p.a[0]<20)))continue;
+   const mat=new T.MeshStandardMaterial({color:selected.includes(id)?p.color:0xa5adb7,transparent:!selected.includes(id),opacity:selected.includes(id)?1:.28});
+   let m;if(p.kind==="box"){const [x0,x1,z0,z1,y0,y1]=p.bounds;m=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);}
+   else if(p.kind==="stair-prism"||p.kind==="panel"){const shape=new T.Shape();p.profile.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();const depth=p.kind==="panel"?(p.thickness||.065):p.width;const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,steps:1});geo.translate(0,0,-depth/2);m=new T.Mesh(geo,mat);m.position.set(...p.origin);m.rotation.y=Math.atan2(-p.direction[1],p.direction[0]);if(p.kind==="panel"){m.material=new T.MeshStandardMaterial({color:p.color,transparent:true,opacity:.48,metalness:.18,roughness:.24,depthWrite:false,side:T.DoubleSide});}}
+   else{const a=new T.Vector3(...p.a),b=new T.Vector3(...p.b),d=b.clone().sub(a);m=new T.Mesh(new T.CylinderGeometry(p.r,p.r,d.length(),10),mat);m.position.copy(a.clone().add(b).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());}
+   group.add(m);
+   if(p.kind==="box"||p.kind==="stair-prism"||p.kind==="panel"){const e=new T.LineSegments(new T.EdgesGeometry(m.geometry),new T.LineBasicMaterial({color:0x536475,transparent:true,opacity:selected.includes(id)?.24:.1}));m.add(e);}
+  }
+  if(selected.includes(id)&&group.children.length)bounds.union(new T.Box3().setFromObject(group));
+ }
+ return {scene:s,bounds};
+}
+function dispose(s){if(!s)return;s.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});}
+function resetParts(){const id=$("asset").value,v=$("variant").value;const select=$("part");select.replaceChildren(new Option("完整单资产","all"));for(const p of new Set(data(v)[id].map(x=>x.part)))select.add(new Option(p,p));}
+function redraw(){
+ document.querySelectorAll("[data-save]").forEach(b=>b.disabled=true);$("exportJson").disabled=true;latest=null;
+ const v=$("variant").value,id=$("asset").value,selected=areas[id]||[id],g=data(v),ctx=$("context").checked,part=$("part").value;
+ if(v==="whitebox"&&ctx)for(const other of ids)if(other!==id)g[other]=catalog[other].variants.concept||[];
+ dispose(scene);const made=makeScene(g,selected,ctx,part);scene=made.scene;
+ if(made.bounds.isEmpty()){$("status").textContent=v==="whitebox"?"当前资产尚未制作白模。请选择 WP-003 或返回空间灰盒。":"还原草案尚未确定该回程设施；不代表已批准取消。";$("notes").textContent="";for(const k in renderers){renderers[k].clear();}return;}
+ const center=made.bounds.getCenter(new T.Vector3()),size=made.bounds.getSize(new T.Vector3());
+ const span=Math.max(size.x,size.y,size.z,1)*1.35;
+ for(const k of Object.keys(dirs)){
+  const r=renderers[k],aspect=r.domElement.width/r.domElement.height;
+  const cam=new T.OrthographicCamera(-span*aspect/2,span*aspect/2,span/2,-span/2,.01,400);
+  cam.position.copy(center).add(new T.Vector3(...dirs[k]).normalize().multiplyScalar(100));cam.up.set(...(k==="top"?[0,0,-1]:[0,1,0]));cam.lookAt(center);cam.updateProjectionMatrix();r.render(scene,cam);
+ }
+ latest={variant:v,asset:id,selected,part,center:center.toArray(),span,data:g};
+ $("notes").textContent=(v==="old"?"历史参数简化复现，仅用于查找偏差":v==="whitebox"?(id==="WP-003"?"WP-003白模V02：实体踏步、连续斜底板、平台及支撑柱":id==="WP-004"?"WP-004栏杆白模V01：蓝色玻璃栏板、金属立柱及扶手":"当前资产白模尚未制作"):"全景还原灰盒：塔楼V06.1／楼梯V05，须逐项与原图对照")+"。几何边界尺寸约 "+size.toArray().map(n=>n.toFixed(2)).join(" × ")+" m（X、Y高、Z）。全景观察："+catalog[id].observed+" 待确认："+catalog[id].unknown;
+ const blocked=blockedAssets.has(id);$("status").textContent=blocked?(v==="old"?"历史参数复现，仅用于查找偏差":v==="whitebox"?"白模初稿 · 未验收 · 仅供造型核对":id==="WP-003"?"V05楼梯灰盒 · 制作人已确认路线与展示，游戏净空未验证":id==="WP-002"?"V06.1塔楼灰盒 · 楼梯平台支撑已移交WP-003，待视觉与净空验收":id==="WP-004"&&v==="whitebox"?"WP-004栏杆白模V01 · 未验收，核对玻璃面板、开口和扶手连续性":"当前灰盒待纠偏或接口核实")+"；禁止正式导出":"WebGL 绘制已完成 · 草案，非验收结果";document.querySelectorAll("[data-save]").forEach(b=>b.disabled=ctx||v==="old"||blocked);$("exportJson").disabled=v==="old"||blocked;
+}
+function download(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function start(){
+ for(const k of Object.keys(dirs)){const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(800,660,false);$(k).append(r.domElement);renderers[k]=r;}
+ for(const id of ["variant","asset"])$(id).addEventListener("change",()=>{resetParts();redraw();});
+ for(const id of ["context","part"])$(id).addEventListener("change",redraw);
+ document.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>{
+  if(!latest||$("context").checked||latest.variant==="old"||blockedAssets.has(latest.asset))return;
+  const k=b.dataset.save,c=document.createElement("canvas");c.width=800;c.height=760;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,800,760);x.fillStyle="#193348";x.font="20px sans-serif";x.fillText(latest.asset+" / "+latest.variant+" / "+latest.part,14,26);
+  x.font="16px sans-serif";x.fillText("未验收空间灰盒 · 米制 · "+names[k],14,49);x.drawImage(renderers[k].domElement,0,57);
+  const px=660/latest.span;x.strokeStyle="#193348";x.lineWidth=2;x.beginPath();x.moveTo(20,735);x.lineTo(20+px,735);x.moveTo(20,730);x.lineTo(20,740);x.moveTo(20+px,730);x.lineTo(20+px,740);x.stroke();x.fillText("1 m",25+px,741);
+  c.toBlob(blob=>{if(blob)download(blob,latest.asset+"-"+latest.variant+"-"+latest.part+"-"+k+".png");},"image/png");
+ }));
+ $("exportJson").addEventListener("click",()=>{if(!latest||latest.variant==="old"||blockedAssets.has(latest.asset))return;download(new Blob([JSON.stringify({status:"unconfirmed-draft",units:"m",axes:"X east / Y up / Z south",designToThree:"(x,z,-y)",variant:latest.variant,asset:latest.asset,component:latest.part,selected:latest.selected,orthographic:{center:latest.center,verticalSpan:latest.span,directions:dirs},groups:Object.fromEntries(latest.selected.map(id=>[id,latest.data[id].filter(p=>latest.part==="all"||p.part===latest.part)]))},null,2)],{type:"application/json"}),latest.asset+"-"+latest.variant+"-"+latest.part+"-placement.json");});
+ resetParts();redraw();
+}
+try{await loadData();start()}catch(e){$("status").textContent="数据 / WebGL 初始化失败："+e.message;}
+</script></body></html>
