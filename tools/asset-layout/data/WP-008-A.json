@@ -1,13 +1,13 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-008-A",
-  "status": "restoration-draft-unverified",
+  "status": "wide-entry-steps-restoration-v02",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
   "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "主池宽台阶",
-  "observed": "全景近侧左端宽台阶、两侧金属扶手；相邻低墙不能堵住入水路线。",
-  "unknown": "准确踏级、宽深和标高，展板5级仅建议。",
+  "observed": "全景近侧左端可见宽台阶及两侧金属扶手；本版将其移至主池南西侧，避开落水湾分隔墙。",
+  "unknown": "5级、0.30m级高、0.60m踏深沿用旧设计建议，仅作灰盒试排；需按玩家代理及实机走动核验。",
   "variants": {
     "old": [
       {
@@ -178,103 +178,175 @@
         "kind": "box",
         "bounds": [
           29,
-          33.2,
-          15.4,
-          16,
-          -1.4500000000000002,
+          34,
+          25.4,
+          26,
+          -1.45,
           0.15
         ],
-        "color": 13751771,
-        "part": "steps"
+        "color": 14079182,
+        "part": "steps-level-1"
       },
       {
         "kind": "box",
         "bounds": [
           29,
-          33.2,
-          14.8,
-          15.4,
-          -1.4500000000000002,
+          34,
+          24.8,
+          25.4,
+          -1.45,
           -0.15
         ],
-        "color": 13751771,
-        "part": "steps"
+        "color": 14079182,
+        "part": "steps-level-2"
       },
       {
         "kind": "box",
         "bounds": [
           29,
-          33.2,
-          14.200000000000001,
-          14.8,
-          -1.4500000000000002,
-          -0.44999999999999996
+          34,
+          24.2,
+          24.8,
+          -1.45,
+          -0.45
         ],
-        "color": 13751771,
-        "part": "steps"
+        "color": 14079182,
+        "part": "steps-level-3"
       },
       {
         "kind": "box",
         "bounds": [
           29,
-          33.2,
-          13.6,
-          14.2,
-          -1.4500000000000002,
-          -0.7499999999999999
+          34,
+          23.6,
+          24.2,
+          -1.45,
+          -0.75
         ],
-        "color": 13751771,
-        "part": "steps"
+        "color": 14079182,
+        "part": "steps-level-4"
       },
       {
         "kind": "box",
         "bounds": [
           29,
-          33.2,
-          13,
-          13.6,
-          -1.4500000000000002,
+          34,
+          23,
+          23.6,
+          -1.45,
           -1.05
         ],
-        "color": 13751771,
-        "part": "steps"
+        "color": 14079182,
+        "part": "steps-level-5"
       },
       {
         "kind": "rod",
         "a": [
           29.15,
-          1,
-          16
+          0.95,
+          26
         ],
         "b": [
           29.15,
-          -0.40000000000000013,
-          13
+          -0.4,
+          23
         ],
-        "r": 0.04,
-        "color": 6649738,
-        "part": "handrails"
+        "r": 0.045,
+        "color": 6847110,
+        "part": "left-handrail"
       },
       {
         "kind": "rod",
         "a": [
-          33.050000000000004,
-          1,
-          16
+          33.85,
+          0.95,
+          26
         ],
         "b": [
-          33.050000000000004,
-          -0.40000000000000013,
-          13
+          33.85,
+          -0.4,
+          23
         ],
-        "r": 0.04,
-        "color": 6649738,
-        "part": "handrails"
+        "r": 0.045,
+        "color": 6847110,
+        "part": "right-handrail"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          29.15,
+          0,
+          26
+        ],
+        "b": [
+          29.15,
+          0.95,
+          26
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "left-top-post"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          33.85,
+          0,
+          26
+        ],
+        "b": [
+          33.85,
+          0.95,
+          26
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "right-top-post"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          29.15,
+          -1.1,
+          23
+        ],
+        "b": [
+          29.15,
+          -0.4,
+          23
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "left-bottom-post"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          33.85,
+          -1.1,
+          23
+        ],
+        "b": [
+          33.85,
+          -0.4,
+          23
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "right-bottom-post"
       }
     ]
   },
   "variant_roles": {
-    "concept": "唯一视觉目标下的未核实几何草案；不得直接用于Blender",
-    "old": "历史参数简化复现；禁止作为设计依据"
+    "old": "历史位置错误，保留对照",
+    "concept": "南西岸宽入水台阶候选V02，未验收"
+  },
+  "geometry_checks": {
+    "steps": 5,
+    "total_rise_m": 1.2,
+    "total_run_m": 3,
+    "clear_of_divider_wall": true,
+    "clear_of_south_outer_wall": true,
+    "route": "从南侧干地向北下行进入主泳池"
   }
 }

@@ -1,0 +1,81 @@
+{
+  "schema": "water-surface-proxy-v01",
+  "asset_id": "WP-009",
+  "status": "water-boundary-proxy-v01",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south",
+  "source": "WP-007 restoration draft V02; concept overview V02; M-002 QA water datum y=0",
+  "name": "独立水面",
+  "observed": "全景为青蓝色池水、蓝色马赛克池壁与水面高光。",
+  "unknown": "当前仅为水面范围代理；无真实Shader、透明深度、焦散、波纹、水花或游泳物理。池体边界验收后再冻结水域。",
+  "variants": {
+    "old": [],
+    "concept": [
+      {
+        "kind": "water",
+        "bounds": [
+          28.4,
+          55.6,
+          3.4,
+          9,
+          -0.01,
+          0.01
+        ],
+        "color": 1681631,
+        "opacity": 0.64,
+        "part": "main-water-north"
+      },
+      {
+        "kind": "water",
+        "bounds": [
+          38,
+          55.6,
+          9.3,
+          18.7,
+          -0.01,
+          0.01
+        ],
+        "color": 1681631,
+        "opacity": 0.64,
+        "part": "main-water-east"
+      },
+      {
+        "kind": "water",
+        "bounds": [
+          28.4,
+          55.6,
+          19,
+          25.6,
+          -0.01,
+          0.01
+        ],
+        "color": 1681631,
+        "opacity": 0.64,
+        "part": "main-water-south"
+      },
+      {
+        "kind": "water",
+        "bounds": [
+          28.4,
+          37.7,
+          9.3,
+          18.7,
+          -0.01,
+          0.01
+        ],
+        "color": 1355497,
+        "opacity": 0.72,
+        "part": "drop-zone-water"
+      }
+    ]
+  },
+  "variant_roles": {
+    "concept": "独立水面代理V01，非正式材质"
+  },
+  "geometry_checks": {
+    "water_level_y": 0,
+    "main_water_regions": 3,
+    "separate_drop_water": true,
+    "shader_implemented": false
+  }
+}

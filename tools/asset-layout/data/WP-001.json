@@ -1,0 +1,118 @@
+{
+  "schema": "site-graybox-v01",
+  "asset_id": "WP-001",
+  "status": "site-footprint-draft-v01",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south",
+  "source": "首区布局V02的80×60m规划边界；M-002已冻结池位及西岸回程预留",
+  "name": "场地与园路",
+  "observed": "全景有浅色方砖干地、塔下广场、店铺前铺装、外围边界与花坛。",
+  "unknown": "当前只做80×60m场地边界和池周干地区域；道路、广场、店铺位置与围栏未冻结，后续按概念图细化。",
+  "variants": {
+    "old": [],
+    "concept": [
+      {
+        "kind": "box",
+        "bounds": [
+          0,
+          23.6,
+          0,
+          60,
+          -0.25,
+          0
+        ],
+        "color": 12236718,
+        "part": "ground-west"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          23.6,
+          28,
+          0,
+          16.1,
+          -0.25,
+          0
+        ],
+        "color": 12236718,
+        "part": "ground-west-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          23.6,
+          28,
+          18.2,
+          60,
+          -0.25,
+          0
+        ],
+        "color": 12236718,
+        "part": "ground-west-south"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          56,
+          0,
+          3,
+          -0.25,
+          0
+        ],
+        "color": 12236718,
+        "part": "ground-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          56,
+          26,
+          60,
+          -0.25,
+          0
+        ],
+        "color": 12236718,
+        "part": "ground-south"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          56,
+          80,
+          0,
+          60,
+          -0.25,
+          0
+        ],
+        "color": 12236718,
+        "part": "ground-east"
+      }
+    ]
+  },
+  "variant_roles": {
+    "concept": "场地基础灰盒V01，未验收"
+  },
+  "geometry_checks": {
+    "site_bounds": [
+      0,
+      80,
+      0,
+      60
+    ],
+    "pool_hole": [
+      28,
+      56,
+      3,
+      26
+    ],
+    "west_return_access_cutout": [
+      23.6,
+      28,
+      16.1,
+      18.2
+    ],
+    "ground_regions": 6
+  }
+}

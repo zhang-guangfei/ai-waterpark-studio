@@ -1,0 +1,23 @@
+{
+  "WP008A": {
+    "steps": 5,
+    "total_rise_m": 1.2,
+    "total_run_m": 3,
+    "clear_of_divider_wall": true,
+    "clear_of_south_outer_wall": true,
+    "route": "从南侧干地向北下行进入主泳池"
+  },
+  "WP008B": {
+    "steps": 5,
+    "total_rise_m": 1.2,
+    "total_run_m": 4.8,
+    "west_wall_opening_clear": true,
+    "connects_drop_zone": true,
+    "requires_producer_approval": true
+  },
+  "WP008C": {
+    "rail_width_m": 0.8,
+    "rung_spacing_m": 0.3,
+    "wall_opening_clear": true
+  }
+}

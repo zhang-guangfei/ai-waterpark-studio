@@ -1,13 +1,13 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-008-B",
-  "status": "restoration-draft-unverified",
+  "status": "candidate-return-route-v01-review-required",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
   "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "独立落水回程",
-  "observed": "全景没有清楚显示旧V03的西岸11级楼梯。",
-  "unknown": "原双路线要求仍有效；候选未布置不等于删除，需验证出口路线。",
+  "observed": "全景没有清楚显示独立落水区专用上岸梯；M-002 QA为西岸保留了x23.6–28、z16.1–18.2的回程干地区域。",
+  "unknown": "本版只是利用已预留西岸区域提出最小回程台阶候选，非全景可见事实，必须制作人确认后才可冻结。",
   "variants": {
     "old": [
       {
@@ -154,10 +154,180 @@
         "part": "steps"
       }
     ],
-    "concept": []
+    "concept": [
+      {
+        "kind": "box",
+        "bounds": [
+          23.6,
+          24.56,
+          16.35,
+          17.95,
+          -1.45,
+          0.15
+        ],
+        "color": 14079182,
+        "part": "return-steps-level-1"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          24.56,
+          25.52,
+          16.35,
+          17.95,
+          -1.45,
+          -0.15
+        ],
+        "color": 14079182,
+        "part": "return-steps-level-2"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          25.52,
+          26.48,
+          16.35,
+          17.95,
+          -1.45,
+          -0.45
+        ],
+        "color": 14079182,
+        "part": "return-steps-level-3"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          26.48,
+          27.44,
+          16.35,
+          17.95,
+          -1.45,
+          -0.75
+        ],
+        "color": 14079182,
+        "part": "return-steps-level-4"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          27.44,
+          28.4,
+          16.35,
+          17.95,
+          -1.45,
+          -1.05
+        ],
+        "color": 14079182,
+        "part": "return-steps-level-5"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          23.6,
+          0.95,
+          16.35
+        ],
+        "b": [
+          28.4,
+          -0.4,
+          16.35
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "left-handrail"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          23.6,
+          0.95,
+          17.95
+        ],
+        "b": [
+          28.4,
+          -0.4,
+          17.95
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "right-handrail"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          23.6,
+          0,
+          16.35
+        ],
+        "b": [
+          23.6,
+          0.95,
+          16.35
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "left-top-post"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          23.6,
+          0,
+          17.95
+        ],
+        "b": [
+          23.6,
+          0.95,
+          17.95
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "right-top-post"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          28.4,
+          -1.1,
+          16.35
+        ],
+        "b": [
+          28.4,
+          -0.4,
+          16.35
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "left-bottom-post"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          28.4,
+          -1.1,
+          17.95
+        ],
+        "b": [
+          28.4,
+          -0.4,
+          17.95
+        ],
+        "r": 0.045,
+        "color": 6847110,
+        "part": "right-bottom-post"
+      }
+    ]
   },
   "variant_roles": {
-    "concept": "唯一视觉目标下的未核实几何草案；不得直接用于Blender",
-    "old": "历史参数简化复现；禁止作为设计依据"
+    "old": "历史空白/旧占位",
+    "concept": "西岸回程路线候选V01，非正式设计"
+  },
+  "geometry_checks": {
+    "steps": 5,
+    "total_rise_m": 1.2,
+    "total_run_m": 4.8,
+    "west_wall_opening_clear": true,
+    "connects_drop_zone": true,
+    "requires_producer_approval": true
   }
 }
