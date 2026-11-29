@@ -1,10 +1,10 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-008-B",
-  "status": "unconfirmed",
+  "status": "restoration-draft-unverified",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
-  "source": "全景概念图-v02.png; historical parameter records; candidates not approved",
+  "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "独立落水回程",
   "observed": "全景没有清楚显示旧V03的西岸11级楼梯。",
   "unknown": "原双路线要求仍有效；候选未布置不等于删除，需验证出口路线。",
@@ -154,7 +154,10 @@
         "part": "steps"
       }
     ],
-    "concept": [],
-    "sheet": []
+    "concept": []
+  },
+  "variant_roles": {
+    "concept": "唯一视觉目标下的未核实几何草案；不得直接用于Blender",
+    "old": "历史参数简化复现；禁止作为设计依据"
   }
 }

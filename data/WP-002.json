@@ -1,10 +1,10 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-002",
-  "status": "unconfirmed",
+  "status": "restoration-draft-unverified",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
-  "source": "全景概念图-v02.png; historical parameter records; candidates not approved",
+  "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "塔楼主体",
   "observed": "全景中灰色柱梁、蓝色屋顶、黄色平台边。塔与楼梯分离出图。",
   "unknown": "真实主体边界与各楼梯连接待核，不把候选柱位当已批准结构。",
@@ -350,177 +350,10 @@
         "color": 11976132,
         "part": "stair-support-proxy"
       }
-    ],
-    "sheet": [
-      {
-        "kind": "box",
-        "bounds": [
-          6.32,
-          12,
-          0,
-          14,
-          9.68,
-          10
-        ],
-        "color": 11976132,
-        "part": "deck"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          6.45,
-          11.7,
-          0.12,
-          9.35,
-          12.33,
-          12.57
-        ],
-        "color": 11976132,
-        "part": "roof"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          6.65,
-          11.5,
-          0.32,
-          9.15,
-          12.57,
-          12.87
-        ],
-        "color": 3567015,
-        "part": "roof"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          6.680000000000001,
-          7.12,
-          8.53,
-          8.97,
-          0,
-          12.33
-        ],
-        "color": 11976132,
-        "part": "main-columns"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          11.02,
-          11.46,
-          8.53,
-          8.97,
-          0,
-          12.33
-        ],
-        "color": 11976132,
-        "part": "main-columns"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          6.680000000000001,
-          7.12,
-          0.47,
-          0.9099999999999999,
-          0,
-          12.33
-        ],
-        "color": 11976132,
-        "part": "main-columns"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          11.02,
-          11.46,
-          0.47,
-          0.9099999999999999,
-          0,
-          12.33
-        ],
-        "color": 11976132,
-        "part": "main-columns"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          8.719999999999999,
-          9.16,
-          13.049999999999999,
-          13.49,
-          0,
-          9.68
-        ],
-        "color": 11976132,
-        "part": "main-columns"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          11,
-          11.440000000000001,
-          13.049999999999999,
-          13.49,
-          0,
-          9.68
-        ],
-        "color": 11976132,
-        "part": "main-columns"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          0.16000000000000003,
-          0.52,
-          8.170000000000002,
-          8.530000000000001,
-          0,
-          7.18
-        ],
-        "color": 11976132,
-        "part": "stair-support-proxy"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          0.16000000000000003,
-          0.52,
-          4.659999999999999,
-          5.019999999999999,
-          0,
-          7.18
-        ],
-        "color": 11976132,
-        "part": "stair-support-proxy"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          8.3,
-          8.66,
-          4.04,
-          4.3999999999999995,
-          0,
-          4.68
-        ],
-        "color": 11976132,
-        "part": "stair-support-proxy"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          8.3,
-          8.66,
-          8.14,
-          8.5,
-          0,
-          4.68
-        ],
-        "color": 11976132,
-        "part": "stair-support-proxy"
-      }
     ]
+  },
+  "variant_roles": {
+    "concept": "唯一视觉目标下的未核实几何草案；不得直接用于Blender",
+    "old": "历史参数简化复现；禁止作为设计依据"
   }
 }
