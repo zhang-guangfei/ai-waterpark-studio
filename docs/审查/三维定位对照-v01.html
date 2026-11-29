@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WP-003 / WP-007 资产设计一致性 · Three.js 定位对照</title>
+<style>
+:root{color-scheme:light;--ink:#14263d;--blue:#1261a0;--line:#c9d7e6;--bg:#edf3f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+header{padding:16px 20px;background:linear-gradient(120deg,#0b3e75,#1674b8);color:#fff}
+h1{font-size:20px;margin:0 0 4px}header p{margin:0;color:#dbeeff}
+main{max-width:1500px;margin:auto;padding:14px}
+.toolbar,.viewbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+button{border:1px solid #9db7d2;background:#fff;color:#17446e;padding:8px 13px;border-radius:8px;cursor:pointer;font-weight:650}
+button.active{background:#145f9d;color:#fff;border-color:#145f9d}
+button:hover{filter:brightness(.97)}
+.status{margin-left:auto;color:#52677f;font-size:12px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #183c5b0b}
+.panel h2{font-size:15px;margin:0;padding:10px 13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.tag{font-size:11px;font-weight:600;color:#47627d}
+.viewport{height:520px;position:relative;background:#f4f7fb}
+.viewport canvas{display:block;width:100%;height:100%}
+.caption{padding:10px 13px;color:#41566e;min-height:74px}
+.metrics{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.metrics span{background:#eef4fa;border:1px solid #d8e4f0;border-radius:6px;padding:3px 7px;font-size:12px}
+.notes{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+.notes strong{color:#123f68}
+.notes ul{margin:6px 0 0;padding-left:20px}
+@media(max-width:900px){.compare{grid-template-columns:1fr}.viewport{height:430px}.status{width:100%;margin-left:0}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header>
+<h1>WP-003 楼梯 / WP-007 泳池 · Three.js 几何定位对照</h1>
+<p>左侧为现有模型参数化现状，右侧为按已上传 V2.0 参考图建立的目标关系示意。目标视图不是已批准的 V04 绝对坐标。</p>
+</header>
+<main>
+<div class="toolbar">
+<button class="active" data-mode="tower">WP-002 / 003 / 004 塔楼楼梯</button>
+<button data-mode="pool">WP-007 / 008 泳池与入水设施</button>
+<span class="status" id="modeStatus">单位：米 · Y轴向上 · 仅用于结构定位审查</span>
+</div>
+<div class="viewbar">
+<span>视角：</span>
+<button class="active" data-view="iso">斜视</button>
+<button data-view="top">顶视</button>
+<button data-view="front">正视</button>
+<button data-view="side">侧视</button>
+</div>
+<div class="compare">
+<section class="panel">
+<h2><span id="leftTitle">现有模型 · WP-002 V02</span><span class="tag">实际参数 / QA证据</span></h2>
+<div class="viewport" id="leftView"></div>
+<div class="caption" id="leftCaption"></div>
+</section>
+<section class="panel">
+<h2><span id="rightTitle">概念目标 · V2.0相对关系</span><span class="tag">尺寸按参考图 / 坐标待确认</span></h2>
+<div class="viewport" id="rightView"></div>
+<div class="caption" id="rightCaption"></div>
+</section>
+</div>
+<div class="notes">
+<strong>阅读说明</strong>
+<ul>
+<li>左侧WP-003按仓库V02参数生成简化几何；楼梯踏步、平台和塔体位置用于显示当前坐标关系，不替代原BLEND网格。</li>
+<li>右侧WP-003只表达“楼梯在塔楼左侧、滑道在右侧”的概念关系；6×3m是参考图中的单层平台标注，不当作整套楼梯外包尺寸。</li>
+<li>左侧WP-007按V03的28×23m外包、U形主池和内凹落水区参数重建简化几何；右侧按24×12m、6×5m、16×12m和直向分隔墙示意。</li>
+<li>右侧泳池的墙高以水面上0.50m作视觉示意，原图高度基准尚未确认；泳池绝对位置需以冻结滑道出口复核后才可冻结。</li>
+<li>此页不修改BLEND/GLB，不实现水体、碰撞、游泳或攀爬。需要本地预览时，在仓库根目录启动 <code>python -m http.server 8000</code>，再打开 <code>http://localhost:8000/docs/审查/三维定位对照-v01.html</code>。</li>
+</ul>
+</div>
+</main>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const palette={
+  tower:0xb9c5d1,deck:0xe7bd4c,stairs:0xcbd4df,rail:0x36a4d5,slide:0xf39a28,
+  water:0x159bd2,landing:0x13b8d2,wall:0xe8d7a8,edge:0xf1e4c9,step:0x68c4e6,
+  ladder:0x8d9aa8,ground:0xe8edf3,muted:0x71849a
+};
+const panels=[
+  {el:document.getElementById("leftView"),caption:document.getElementById("leftCaption"),side:"left"},
+  {el:document.getElementById("rightView"),caption:document.getElementById("rightCaption"),side:"right"}
+];
+let mode="tower",view="iso",instances=[];
+function mat(color,opacity=1,wireframe=false){return new THREE.MeshStandardMaterial({color,transparent:opacity<1,opacity,roughness:.78,metalness:color===palette.ladder?.55:0,wireframe});}
+function box(scene,x,y,z,sx,sy,sz,color,opacity=1){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color,opacity));
+  m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;
+}
+function edgeBox(scene,x,y,z,sx,sy,sz,color=0x49647e){
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(sx,sy,sz)),new THREE.LineBasicMaterial({color}));
+  e.position.set(x,y,z);scene.add(e);return e;
+}
+function line(scene,a,b,color=0x365d80,width=2){
+  const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);
+  const o=new THREE.Line(g,new THREE.LineBasicMaterial({color,linewidth:width}));scene.add(o);return o;
+}
+function ramp(scene,a,b,width,thickness,depth,color){
+  const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(d.length(),thickness,depth),mat(color));
+  mesh.position.copy(A.clone().add(B).multiplyScalar(.5));
+  mesh.rotation.z=Math.atan2(d.y,d.x);scene.add(mesh);return mesh;
+}
+function setupScene(){
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0xf4f7fb);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8094a8,2.0));
+  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(18,28,20);scene.add(sun);
+  const grid=new THREE.GridHelper(60,60,0x9aafc3,0xdce5ee);grid.position.y=-.03;scene.add(grid);
+  scene.add(new THREE.AxesHelper(3));
+  return scene;
+}
+function addFlight(scene,startX,endX,blenderY,low,high){
+  const n=14,rise=(high-low)/15,tread=.28,width=1.8,dir=Math.sign(endX-startX),z=-blenderY;
+  for(let i=0;i<n;i++){
+    const x=startX+dir*(i+.5)*tread;
+    const top=low+(i+1)*rise;
+    box(scene,x,top-.065,z,tread-.012,.13,width,palette.stairs);
+  }
+  const start=[startX,low+.05,z+width/2],end=[endX,high-.05,z+width/2];
+  ramp(scene,start,end,.08,.09,.08,palette.rail);
+  ramp(scene,[startX,low+.05,z-width/2],[endX,high-.05,z-width/2],.08,.09,.08,palette.rail);
+}
+function buildTower(side){
+  const scene=setupScene();
+  if(side==="left"){
+    // Current M-001 tower coordinate frame; Blender (x,y,z) -> viewer (x,z,-y).
+    edgeBox(scene,6,6.435,7,12,12.87,14,0x586f85);
+    const roofX=(6.45+11.7)/2,roofZ=(9.35+.12)/2;
+    box(scene,roofX,12.33,roofZ,5.25,.24,9.23,palette.tower,.72);
+    box(scene,(6.32+12)/2,9.92,7,12-6.32,.16,14,palette.deck,.65);
+    for(const [x,y] of [[6.9,-8.75],[11.24,-8.75],[6.9,-.69],[11.24,-.69]]){
+      box(scene,x,6.08,-y,.44,12.16,.44,palette.tower);
+    }
+    const lanes=[[-13.9,-11.9],[-11.7,-9.7]];
+    const turns=[
+      [1,0,2.4,2.5], // x0..2.4 at level 2.5
+      [2,6.32,8.72,5.0],
+      [3,0,2.4,7.5]
+    ];
+    box(scene,1.2,2.46,11.8,2.4,.18,4.2,palette.deck);
+    box(scene,7.52,4.96,11.8,2.4,.18,4.2,palette.deck);
+    box(scene,1.2,7.46,11.8,2.4,.18,4.2,palette.deck);
+    addFlight(scene,6.32,2.4,-12.9,0,2.5);
+    addFlight(scene,2.4,6.32,-10.7,2.5,5);
+    addFlight(scene,6.32,2.4,-12.9,5,7.5);
+    addFlight(scene,2.4,6.32,-10.7,7.5,10);
+    // Slide-entry marker: fixed anchor, forward +X.
+    line(scene,[12,10,5.4],[15,9.88,5.4],palette.slide,3);
+    box(scene,12,10,5.4,.25,.25,.25,palette.slide);
+    return {scene,target:[6,6,7],size:24,
+      caption:"四段折返、总高10m、每段2.5m、净宽1.8m、踏深0.28m均有数据支持。楼梯通道当前落在塔体南侧坐标带；滑道入口在东侧。"};
+  }else{
+    // Concept relationship only: stair left, tower centre, slide right.
+    edgeBox(scene,6,5,6,12,10,12,0x586f85);
+    box(scene,6,10.1,6,12,.25,12,palette.deck,.72);
+    box(scene,6,11.8,6,7,.35,9,palette.tower,.75);
+    for(const [x,z] of [[1,1],[11,1],[1,11],[11,11]])box(scene,x,5,z,.45,10,.45,palette.tower);
+    // Reference stair envelope 6m wide by 3m deep is a visual placement proxy, not a whole-stair dimension.
+    edgeBox(scene,-3,5,6,6,10,3,0x1d7ab8);
+    for(let i=0;i<4;i++){
+      const y0=i*2.5,y1=(i+1)*2.5;
+      const z=i%2?5.1:6.9;
+      const from=i%2?-5.8:-1.9,to=i%2?-1.9:-5.8;
+      ramp(scene,[from,y0+.12,z],[to,y1-.12,z],.1,.14,1.7,palette.stairs);
+      box(scene,(from+to)/2,y1,z,.5,.18,2.4,palette.deck);
+    }
+    // Slide on the right side, shown as a directional marker only.
+    line(scene,[12,10,6],[18,9.8,6],palette.slide,4);
+    for(let i=0;i<3;i++)line(scene,[13+i*1.3,9.9,5.2],[13+i*1.3,9.9,6.8],palette.slide,3);
+    return {scene,target:[6,6,6],size:25,
+      caption:"按正交图表达楼梯位于塔楼左侧、滑道位于右侧。蓝色框为位置关系参考，不是已经批准的楼梯绝对坐标；四段结构保留。"};
+  }
+}
+function buildPool(side){
+  const scene=setupScene();
+  if(side==="left"){
+    // V03 local envelope: X 28..56, Blender Y -26..-3 => viewer Z 23..0.
+    const dx=x=>x-28,dz=y=>-y-3;
+    edgeBox(scene,14,0,11.5,28,.08,23,0x586f85);
+    // Main U-shaped wet floor from V03 regions.
+    box(scene,14,-1.35,(dz(-25.76)+dz(-18.966))/2,27.586,.24,6.794,palette.water,.92);
+    box(scene,14,-1.35,(dz(-9.034)+dz(-3.207))/2,27.586,.24,5.827,palette.water,.92);
+    box(scene,(dx(37.966)+dx(56.033))/2,-1.35,(dz(-18.966)+dz(-9.034))/2,18.067,.24,9.932,palette.water,.92);
+    // Independent basin nested inside the notch.
+    box(scene,(dx(28.207)+dx(38.029))/2,-1.5,(dz(-18.966)+dz(-9.034))/2,9.822,.24,9.932,palette.landing,.92);
+    // Three-sided U divider around the landing basin.
+    box(scene,5.05,-.55,dz(-19.0),9.9,1.9,.30,palette.wall);
+    box(scene,5.05,-.55,dz(-9.0),9.9,1.9,.30,palette.wall);
+    box(scene,10.0,-.55,11, .30,1.9,10,palette.wall);
+    // Main 10-step stair, 0.15m rise / 0.38m tread.
+    for(let i=0;i<10;i++){
+      const top=.15-(i+1)*.15;
+      box(scene,3.9,top-.075,22.7-(i+.5)*.38,6,.15,.38,palette.step);
+    }
+    // Additional 11-step west landing exit in V03.
+    for(let i=0;i<11;i++){
+      const top=.15-(i+1)*.15;
+      box(scene,.26+(i+.5)*.36,top-.075,14.15, .36,.15,2.1,palette.step);
+    }
+    // North metal ladder, 0.60m clear width and 0.28m rung spacing.
+    for(const z of [11.665,12.335]){
+      line(scene,[20,.92,z],[20,-1.12,z],palette.ladder,3);
+      line(scene,[20,.92,z],[20.1,.92,z],palette.ladder,3);
+    }
+    for(let i=0;i<5;i++)line(scene,[20,-i*.28,11.665],[20,-i*.28,12.335],palette.ladder,3);
+    // Frozen slide outlet marker.
+    line(scene,[.589,.63,7.383],[3.0,.53,7.383],palette.slide,4);
+    box(scene,.589,.63,7.383,.25,.25,.25,palette.slide);
+    return {scene,target:[14,0,11.5],size:38,
+      caption:"V03：28×23m外包；主池为U形湿区并从三侧围绕10×10m规划落水区；主池深1.35m、落水区深1.50m。宽阶10级，另有11级落水区西岸楼梯；扶梯净宽0.60m。"};
+  }else{
+    // Reference plan is normalized; long axis follows frozen slide-end forward +X.
+    edgeBox(scene,12,0,6,24,.08,12,0x586f85);
+    // Outer coping band 0.40m (schematic).
+    box(scene,12,.08,.2,23.2,.16,.4,palette.edge);
+    box(scene,12,.08,11.8,23.2,.16,.4,palette.edge);
+    box(scene,.2,.08,6,.4,.16,11.2,palette.edge);
+    box(scene,23.8,.08,6,.4,.16,11.2,palette.edge);
+    // Splash zone 6x5 and free-swim zone 16x12.
+    box(scene,3.4,-1.2,6,6,.24,5,palette.landing,.95);
+    box(scene,14.7,-1.35,6,16,.24,11.2,palette.water,.95);
+    box(scene,14.7,-1.5,6,7.9,.24,11.2,palette.water,.95);
+    // Straight divider: 0.30m thick; 0.50m above-water visual height pending datum confirmation.
+    box(scene,6.55,-.35,6,.30,1.7,11.2,palette.wall);
+    // Five broad entry steps, each 0.30m rise and 0.60m tread; 4m wide.
+    for(let i=0;i<5;i++){
+      const top=.15-(i+1)*.30;
+      box(scene,9,-.0-(i+.5)*.30, .7+(i+.5)*.60,4,.30,.60,palette.step);
+    }
+    // Opposite-side ladder: 0.80m clear width, 0.30m rung spacing.
+    for(const z of [11.1,11.9]){
+      line(scene,[21.2,.95,z],[21.2,-1.2,z],palette.ladder,3);
+    }
+    for(let i=0;i<5;i++)line(scene,[21.2,.0-i*.30,11.1],[21.2,.0-i*.30,11.9],palette.ladder,3);
+    // Slide enters the left splash basin, pointing along +X.
+    line(scene,[.25,.63,6],[2.5,.53,6],palette.slide,4);
+    box(scene,.25,.63,6,.25,.25,.25,palette.slide);
+    return {scene,target:[12,0,6],size:32,
+      caption:"V2.0目标示意：24×12m；左侧落水区6×5m，右侧自由游泳区16×12m；中间直线分隔墙0.30m厚；宽阶5级×0.30m、踏深0.60m；对岸扶梯净宽0.80m。"};
+  }
+}
+function makePanel(panel,side){
+  const scene=mode==="tower"?buildTower(side):buildPool(side);
+  const w=panel.el.clientWidth,h=panel.el.clientHeight;
+  const camera=new THREE.PerspectiveCamera(42,w/h,.1,500);
+  const renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(w,h);panel.el.replaceChildren(renderer.domElement);
+  const controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=.08;controls.target.set(...scene.target);
+  const setView=v=>{
+    const [cx,cy,cz]=scene.target,d=scene.size;
+    if(v==="top"){camera.position.set(cx,cy+d,cz);camera.up.set(0,0,-1);}
+    else if(v==="front"){camera.position.set(cx,cy+3,cz+d);camera.up.set(0,1,0);}
+    else if(v==="side"){camera.position.set(cx+d,cy+3,cz);camera.up.set(0,1,0);}
+    else {camera.position.set(cx+d*.9,cy+d*.8,cz+d*.95);camera.up.set(0,1,0);}
+    camera.lookAt(cx,cy,cz);controls.target.set(cx,cy,cz);controls.update();
+  };
+  setView(view);
+  const resize=()=>{const nw=panel.el.clientWidth,nh=panel.el.clientHeight;camera.aspect=nw/nh;camera.updateProjectionMatrix();renderer.setSize(nw,nh);};
+  const ro=new ResizeObserver(resize);ro.observe(panel.el);
+  const tick=()=>{if(!renderer.domElement.isConnected){ro.disconnect();renderer.dispose();return;}requestAnimationFrame(tick);controls.update();renderer.render(scene.scene,camera);};
+  tick();
+  panel.caption.innerHTML=scene.caption;
+}
+function rebuild(){
+  document.getElementById("leftTitle").textContent=mode==="tower"?"现有模型 · WP-002 / 003 V02":"现有模型 · WP-007 / 008 V03";
+  document.getElementById("rightTitle").textContent=mode==="tower"?"概念目标 · 楼梯左侧 / 滑道右侧":"概念目标 · WP-007 / 008 V2.0";
+  panels.forEach((p,i)=>makePanel(p,i===0?"left":"right"));
+  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;rebuild();}));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));rebuild();}));
+rebuild();
+</script>
+</body>
+</html>
