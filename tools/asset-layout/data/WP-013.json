@@ -1,0 +1,150 @@
+{
+  "schema": "asset-graybox-v01",
+  "asset_id": "WP-013",
+  "status": "graybox-review-pending-v01",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south; local proxy unless otherwise noted",
+  "source": "首区资产生产清单 V01；全景视觉基准 V02 的文字记录指出塔下花坛、方块叶片、绿篱与花坛模块。",
+  "name": "植被花坛",
+  "observed": "包含棕榈树、绿篱、花坛和花簇的模块化形体占位；当前以本地陈列方式分开显示。",
+  "unknown": "树冠形态、树高、绿篱长度、花坛数量、种植位置与植物种类均未测量；当前是模块形体草案，不是场景摆放。",
+  "placement_state": "local-proxy-unplaced",
+  "dimension_status": "assumption-only-not-measured",
+  "assumptions": [
+    "棕榈树高度、树冠外扩、绿篱和花坛尺寸均为演示占位",
+    "所有子件位于本地陈列坐标，不代表世界种植位置"
+  ],
+  "variants": {
+    "old": [],
+    "concept": [
+      {
+        "kind": "rod",
+        "a": [
+          0,
+          0,
+          0
+        ],
+        "b": [
+          0,
+          3.1,
+          0
+        ],
+        "r": 0.18,
+        "color": 7832462
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -0.35,
+          0.35,
+          -1.6,
+          -0.2,
+          3,
+          3.35
+        ],
+        "color": 9411985,
+        "part": "palm-leaf-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -0.35,
+          0.35,
+          0.2,
+          1.6,
+          3,
+          3.35
+        ],
+        "color": 9411985,
+        "part": "palm-leaf-south"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          0.2,
+          1.6,
+          -0.35,
+          0.35,
+          3,
+          3.35
+        ],
+        "color": 9411985,
+        "part": "palm-leaf-east"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -1.6,
+          -0.2,
+          -0.35,
+          0.35,
+          3,
+          3.35
+        ],
+        "color": 9411985,
+        "part": "palm-leaf-west"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -5,
+          -1,
+          -0.6,
+          0.6,
+          0,
+          1.1
+        ],
+        "color": 8886156,
+        "part": "hedge-module"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          1.5,
+          3.8,
+          -1,
+          1,
+          0,
+          0.55
+        ],
+        "color": 10134702,
+        "part": "planter-volume"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          1.8,
+          2.4,
+          -0.5,
+          0.1,
+          0.55,
+          0.9
+        ],
+        "color": 10398644,
+        "part": "flower-cluster-a"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          2.5,
+          3.1,
+          0.1,
+          0.7,
+          0.55,
+          0.85
+        ],
+        "color": 10398644,
+        "part": "flower-cluster-b"
+      }
+    ]
+  },
+  "variant_roles": {
+    "concept": "全景还原灰盒 V01 · 待审核；不是白模、正式模型或已冻结设计"
+  },
+  "geometry_checks": {},
+  "review_requirements": [
+    "确认模块拆分是否符合全景",
+    "确认重复实例与主要种植区域",
+    "确认树冠不得遮挡滑道、塔楼或玩家视线"
+  ]
+}

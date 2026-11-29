@@ -1,0 +1,186 @@
+{
+  "schema": "asset-graybox-v01",
+  "asset_id": "WP-012",
+  "status": "graybox-review-pending-v01",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south; world position is a trial inside the suggested dryland zone",
+  "source": "首区资产生产清单 V01；首区布局 V02 建议在池东侧干地区域 X70–79、Z33–43 布置黄白伞、躺椅和小桌。",
+  "name": "遮阳与躺椅",
+  "observed": "由一组遮阳伞、躺椅和边桌组成；本灰盒放在布局建议区内用于检查占地关系。",
+  "unknown": "布局只给出建议区域，没有冻结单件尺寸、实例数量、精确坐标、伞间距和通行净宽；当前位置是区域内试摆，不是批准坐标。",
+  "placement_state": "suggested-zone-proposal",
+  "dimension_status": "assumption-only-not-measured",
+  "assumptions": [
+    "遮阳伞顶约2.8×2.8m、高2.4m为占位假设",
+    "躺椅和边桌尺寸为占位假设",
+    "单组位置选在V02建议区内，不是制作人确认的最终坐标"
+  ],
+  "variants": {
+    "old": [],
+    "concept": [
+      {
+        "kind": "box",
+        "bounds": [
+          72.8,
+          75.6,
+          36.5,
+          39.3,
+          2.25,
+          2.4
+        ],
+        "color": 12173768,
+        "part": "canopy-top"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          74.1,
+          0,
+          37.9
+        ],
+        "b": [
+          74.1,
+          2.25,
+          37.9
+        ],
+        "r": 0.07,
+        "color": 7832462
+      },
+      {
+        "kind": "rod",
+        "a": [
+          72.9,
+          0,
+          36.6
+        ],
+        "b": [
+          72.9,
+          2.25,
+          36.6
+        ],
+        "r": 0.045,
+        "color": 7832462
+      },
+      {
+        "kind": "rod",
+        "a": [
+          75.5,
+          0,
+          36.6
+        ],
+        "b": [
+          75.5,
+          2.25,
+          36.6
+        ],
+        "r": 0.045,
+        "color": 7832462
+      },
+      {
+        "kind": "rod",
+        "a": [
+          72.9,
+          0,
+          39.2
+        ],
+        "b": [
+          72.9,
+          2.25,
+          39.2
+        ],
+        "r": 0.045,
+        "color": 7832462
+      },
+      {
+        "kind": "rod",
+        "a": [
+          75.5,
+          0,
+          39.2
+        ],
+        "b": [
+          75.5,
+          2.25,
+          39.2
+        ],
+        "r": 0.045,
+        "color": 7832462
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          72,
+          74.2,
+          39.6,
+          40.3,
+          0.08,
+          0.32
+        ],
+        "color": 10134702,
+        "part": "lounger-base"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          72,
+          74.2,
+          39.95,
+          40.3,
+          0.32,
+          0.72
+        ],
+        "color": 10134702,
+        "part": "lounger-back"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          75,
+          75.6,
+          39.6,
+          40.2,
+          0.52,
+          0.62
+        ],
+        "color": 10134702,
+        "part": "side-table-top"
+      },
+      {
+        "kind": "rod",
+        "a": [
+          75.3,
+          0,
+          39.9
+        ],
+        "b": [
+          75.3,
+          0.52,
+          39.9
+        ],
+        "r": 0.04,
+        "color": 7832462
+      }
+    ]
+  },
+  "variant_roles": {
+    "concept": "全景还原灰盒 V01 · 待审核；不是白模、正式模型或已冻结设计"
+  },
+  "geometry_checks": {
+    "suggested_zone": [
+      70,
+      79,
+      33,
+      43
+    ],
+    "trial_group_center": [
+      74,
+      0,
+      38
+    ]
+  },
+  "review_requirements": [
+    "确认是否保留该东侧休闲区",
+    "检查与主园路、金属扶梯和池岸的净距",
+    "确认实例数量和朝向"
+  ]
+}

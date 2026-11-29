@@ -1,0 +1,136 @@
+{
+  "schema": "asset-graybox-v01",
+  "asset_id": "WP-016",
+  "status": "graybox-review-pending-v01",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south; local proxy unless otherwise noted",
+  "source": "首区资产生产清单 V01；P2 仅作远景或后续扩展，包含城市楼群、漂流河、造浪池和水寨，不进入当前首区可玩范围。",
+  "name": "城市和未来设施远景",
+  "observed": "用简化盒体表示远景楼群和几类未来设施的轮廓体量；仅用于远景层级占位。",
+  "unknown": "没有精确城市轮廓、设施位置、高度、距离或可玩接口；当前所有几何都在本地陈列坐标，不是世界场景摆放。",
+  "placement_state": "local-proxy-unplaced",
+  "dimension_status": "assumption-only-not-measured",
+  "assumptions": [
+    "城市楼群高度与宽度均为远景剪影假设",
+    "漂流河、造浪池、水寨只用轮廓占位",
+    "本地陈列不代表首区世界坐标或制作优先级"
+  ],
+  "variants": {
+    "old": [],
+    "concept": [
+      {
+        "kind": "box",
+        "bounds": [
+          -12,
+          -8,
+          -2,
+          2,
+          0,
+          9
+        ],
+        "color": 10134702,
+        "part": "skyline-tower-a"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -7,
+          -2,
+          -2,
+          2,
+          0,
+          13
+        ],
+        "color": 10134702,
+        "part": "skyline-block-b"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -1,
+          3,
+          -2,
+          2,
+          0,
+          7
+        ],
+        "color": 10134702,
+        "part": "skyline-tower-c"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          4,
+          9,
+          -2,
+          2,
+          0,
+          11
+        ],
+        "color": 10134702,
+        "part": "skyline-block-d"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          10,
+          14,
+          -2,
+          2,
+          0,
+          16
+        ],
+        "color": 10134702,
+        "part": "skyline-tower-e"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -11,
+          -3,
+          5,
+          8,
+          0,
+          1
+        ],
+        "color": 10201265,
+        "part": "distant-river-silhouette"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -1,
+          6,
+          5,
+          8,
+          0,
+          1
+        ],
+        "color": 10201265,
+        "part": "wave-pool-silhouette"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          8,
+          12,
+          5,
+          8,
+          0,
+          5
+        ],
+        "color": 11187389,
+        "part": "water-play-tower-silhouette"
+      }
+    ]
+  },
+  "variant_roles": {
+    "concept": "全景还原灰盒 V01 · 待审核；不是白模、正式模型或已冻结设计"
+  },
+  "geometry_checks": {},
+  "review_requirements": [
+    "确认只作为远景资产，不进入当前可玩切片",
+    "确认远景轮廓不遮挡首区主体",
+    "不为远景设施补造玩法、碰撞或接口"
+  ]
+}

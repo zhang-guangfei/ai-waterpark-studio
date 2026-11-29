@@ -1,0 +1,98 @@
+{
+  "schema": "asset-graybox-v01",
+  "asset_id": "WP-011",
+  "status": "graybox-review-pending-v01",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south; local proxy unless otherwise noted",
+  "source": "首区资产生产清单 V01；首区布局 V02 仅说明服务建筑朝池侧开口、店前保留广场，未给出尺寸和世界坐标。",
+  "name": "服务建筑",
+  "observed": "灰白平顶建筑体量、蓝白条纹雨篷、窗台与门；当前只用盒体表示主量体和开口位置。",
+  "unknown": "建筑占地、高度、门窗数量与比例、朝池方向、准确位置均未测量；本文件所有尺寸均为本地灰盒假设。",
+  "placement_state": "local-proxy-unplaced",
+  "dimension_status": "assumption-only-not-measured",
+  "assumptions": [
+    "主量体暂用6×4×2.8m，仅为显示体量的灰盒假设",
+    "本地前向暂放在-Z，不代表世界朝向",
+    "雨篷与门窗均为占位体，不表示最终数量/构造"
+  ],
+  "variants": {
+    "old": [],
+    "concept": [
+      {
+        "kind": "box",
+        "bounds": [
+          -3,
+          3,
+          -2,
+          2,
+          0,
+          2.8
+        ],
+        "color": 10134702,
+        "part": "kiosk-main-volume"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -3.2,
+          3.2,
+          -2.2,
+          2.2,
+          2.8,
+          3.1
+        ],
+        "color": 12173768,
+        "part": "flat-roof"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -3.1,
+          3.1,
+          -2.8,
+          -2,
+          2,
+          2.2
+        ],
+        "color": 8886438,
+        "part": "awning-proxy"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -0.45,
+          0.45,
+          -2.04,
+          -1.96,
+          0,
+          2.1
+        ],
+        "color": 6648446,
+        "part": "entry-door-proxy"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          -2.4,
+          -0.8,
+          -2.04,
+          -1.96,
+          1,
+          2.1
+        ],
+        "color": 8294043,
+        "part": "service-window-proxy"
+      }
+    ]
+  },
+  "variant_roles": {
+    "concept": "全景还原灰盒 V01 · 待审核；不是白模、正式模型或已冻结设计"
+  },
+  "geometry_checks": {},
+  "review_requirements": [
+    "先确认建筑是否属于首区可玩范围",
+    "确认朝池方向与店前广场关系",
+    "确认占地、高度、开口与玩家通行空间",
+    "不得据此进入白模"
+  ]
+}
