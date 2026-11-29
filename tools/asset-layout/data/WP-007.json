@@ -1,0 +1,563 @@
+{
+  "schema": "pool-graybox-restoration-v02",
+  "asset_id": "WP-007",
+  "status": "restoration-draft-v02-review-required",
+  "units": "m",
+  "coordinates": "Three.js X east, Y up, Z south",
+  "source": "唯一视觉基准 concept/overview/全景概念图-v02.png；M-002 qa/wp-005-geometry-v03.json landing_QA池位与落水目标；旧综合图只作历史资料",
+  "name": "主泳池、独立落水区与低矮分隔墙",
+  "observed": "全景可见主池与滑道落水湾相邻；落水湾有低矮分隔墙，主池近侧有宽台阶，远侧有金属扶梯。",
+  "unknown": "本版将M-002 QA预留池位28×23m及10×10m落水区作为空间约束；墙体开口、墙高、水深、边界具体轮廓仍为候选，不是从透视图精确测量。水下结构和真实碰撞待后续验证。",
+  "variants": {
+    "old": [
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          55.76,
+          3.24,
+          25.76,
+          -1.68,
+          -1.5
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          55.76,
+          3.24,
+          8.85,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          55.76,
+          19.15,
+          25.76,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          38.15,
+          55.76,
+          8.85,
+          19.15,
+          -1.53,
+          -1.35
+        ],
+        "color": 5220818,
+        "part": "main-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          38.15,
+          8.85,
+          9.15,
+          -1.68,
+          0.22
+        ],
+        "color": 14272164,
+        "part": "divider"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          38.15,
+          18.85,
+          19.15,
+          -1.68,
+          0.22
+        ],
+        "color": 14272164,
+        "part": "divider"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          37.85,
+          38.15,
+          9.15,
+          18.85,
+          -1.68,
+          0.22
+        ],
+        "color": 14272164,
+        "part": "divider"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.24,
+          37.85,
+          9.15,
+          18.85,
+          -1.68,
+          -1.5
+        ],
+        "color": 7392216,
+        "part": "landing-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          56,
+          3,
+          3.24,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          55.76,
+          56,
+          3.24,
+          25.76,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.9,
+          25.76,
+          26,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          34.9,
+          56,
+          25.76,
+          26,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.24,
+          3.24,
+          16.1,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.24,
+          18.2,
+          25.76,
+          -1.68,
+          0.15
+        ],
+        "color": 14272164,
+        "part": "outer-wall"
+      }
+    ],
+    "concept": [
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          55.6,
+          3.4,
+          9,
+          -1.53,
+          -1.35
+        ],
+        "color": 7113624,
+        "part": "main-floor-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          38,
+          55.6,
+          9.3,
+          18.7,
+          -1.53,
+          -1.35
+        ],
+        "color": 7113624,
+        "part": "main-floor-east"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          55.6,
+          19,
+          25.6,
+          -1.53,
+          -1.35
+        ],
+        "color": 7113624,
+        "part": "main-floor-south"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          37.7,
+          9.3,
+          18.7,
+          -1.2,
+          -1.02
+        ],
+        "color": 7113624,
+        "part": "drop-floor"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          56,
+          3,
+          3.4,
+          -1.53,
+          0.15
+        ],
+        "color": 13092285,
+        "part": "outer-wall-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          55.6,
+          56,
+          3.4,
+          25.6,
+          -1.53,
+          0.15
+        ],
+        "color": 13092285,
+        "part": "outer-wall-east"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          29,
+          25.6,
+          26,
+          -1.53,
+          0.15
+        ],
+        "color": 13092285,
+        "part": "outer-wall-south-west"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          34,
+          56,
+          25.6,
+          26,
+          -1.53,
+          0.15
+        ],
+        "color": 13092285,
+        "part": "outer-wall-south-east"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.4,
+          3.4,
+          16.1,
+          -1.53,
+          0.15
+        ],
+        "color": 13092285,
+        "part": "outer-wall-west-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.4,
+          18.2,
+          25.6,
+          -1.53,
+          0.15
+        ],
+        "color": 13092285,
+        "part": "outer-wall-west-south"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          38,
+          9,
+          9.3,
+          -1.53,
+          0.5
+        ],
+        "color": 13815748,
+        "part": "divider-wall-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          38,
+          18.7,
+          19,
+          -1.53,
+          0.5
+        ],
+        "color": 13815748,
+        "part": "divider-wall-south"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          37.7,
+          38,
+          9.3,
+          13,
+          -1.53,
+          0.5
+        ],
+        "color": 13815748,
+        "part": "divider-wall-east-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          37.7,
+          38,
+          15.5,
+          18.7,
+          -1.53,
+          0.5
+        ],
+        "color": 13815748,
+        "part": "divider-wall-east-south"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          56,
+          3,
+          3.4,
+          0.15,
+          0.3
+        ],
+        "color": 15065041,
+        "part": "outer-coping-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          55.6,
+          56,
+          3.4,
+          25.6,
+          0.15,
+          0.3
+        ],
+        "color": 15065041,
+        "part": "outer-coping-east"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          29,
+          25.6,
+          26,
+          0.15,
+          0.3
+        ],
+        "color": 15065041,
+        "part": "outer-coping-south-west"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          34,
+          56,
+          25.6,
+          26,
+          0.15,
+          0.3
+        ],
+        "color": 15065041,
+        "part": "outer-coping-south-east"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.4,
+          3.4,
+          16.1,
+          0.15,
+          0.3
+        ],
+        "color": 15065041,
+        "part": "outer-coping-west-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28,
+          28.4,
+          18.2,
+          25.6,
+          0.15,
+          0.3
+        ],
+        "color": 15065041,
+        "part": "outer-coping-west-south"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          38,
+          9,
+          9.3,
+          0.5,
+          0.65
+        ],
+        "color": 15065041,
+        "part": "divider-coping-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          28.4,
+          38,
+          18.7,
+          19,
+          0.5,
+          0.65
+        ],
+        "color": 15065041,
+        "part": "divider-coping-south"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          37.7,
+          38,
+          9.3,
+          13,
+          0.5,
+          0.65
+        ],
+        "color": 15065041,
+        "part": "divider-coping-east-north"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          37.7,
+          38,
+          15.5,
+          18.7,
+          0.5,
+          0.65
+        ],
+        "color": 15065041,
+        "part": "divider-coping-east-south"
+      }
+    ]
+  },
+  "variant_roles": {
+    "old": "历史重叠/错误候选，仅用于偏差追溯",
+    "concept": "按真实滑道出口和M-002落水区预留范围重新分区的灰盒V02，未验收"
+  },
+  "geometry_checks": {
+    "floor_regions": 4,
+    "floor_regions_positive_overlap": 0,
+    "main_pool_footprint": [
+      28,
+      56,
+      3,
+      26
+    ],
+    "drop_zone_footprint": [
+      28.4,
+      38,
+      9.3,
+      18.7
+    ],
+    "drop_zone_opening_to_main_pool": {
+      "east_edge_x": [
+        37.7,
+        38
+      ],
+      "z": [
+        13,
+        15.5
+      ],
+      "width_m": 2.5
+    },
+    "west_return_opening": {
+      "x": [
+        28,
+        28.4
+      ],
+      "z": [
+        16.1,
+        18.2
+      ],
+      "width_m": 2.1
+    },
+    "divider_wall_height_above_water_m": 0.5,
+    "water_depth_main_m": 1.53,
+    "water_depth_drop_m": 1.2,
+    "slide_landing_target": [
+      31.239098,
+      0,
+      10.3835411
+    ],
+    "target_inside_drop_zone": true,
+    "return_wall_gap_open": true
+  }
+}
