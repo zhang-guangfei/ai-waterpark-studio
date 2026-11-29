@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水上乐园 · 资产正交审查 V02</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 system-ui,sans-serif;color:#1b3044;background:#eef2f6}header,main{max-width:1400px;margin:auto;padding:16px}h1{font-size:23px;margin:0}p{margin:6px 0}section{background:white;border:1px solid #cad6e2;border-radius:10px;padding:12px;margin:10px 0}label{display:inline-block;margin:4px 12px 4px 0}select,button{font:inherit;padding:7px 10px;border:1px solid #9bacbd;border-radius:6px;background:white;color:#18354e}button{cursor:pointer}button:disabled{opacity:.5}#views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.view{min-width:0;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden}.view canvas{display:block;width:100%;height:auto}.view b{display:block;padding:5px 9px}#perspective{width:min(100%,780px)}#perspective canvas{width:100%;height:auto;display:block}#status{white-space:pre-wrap;color:#934b10}small{color:#536779}a{color:#175d99}@media(max-width:700px){#views{grid-template-columns:1fr}}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body><header><h1>资产定位与正交三视图 V02</h1><p>设计审查草案 · 不是最终模型或施工图 · Blender 尚未返工</p></header><main>
+<section><label>版本 <select id="variant"><option value="concept">候选 A：按全景理解的开放落水湾</option><option value="sheet">候选 B：展板直墙分区</option><option value="old">历史模型参数简化复现</option></select></label><label>资产 <select id="asset"><option value="towerAssembly">塔楼组合（关系图）</option><option value="WP-002">WP-002 塔楼主体</option><option value="WP-003">WP-003 折返楼梯</option><option value="WP-004">WP-004 栏杆</option><option value="poolAssembly">泳池组合（关系图）</option><option value="WP-007">WP-007 池体</option><option value="WP-008-A">WP-008-A 宽台阶</option><option value="WP-008-B">WP-008-B 独立回程（旧版）</option><option value="WP-008-C">WP-008-C 金属扶梯</option></select></label><label><input id="context" type="checkbox">显示邻接资产（灰色）</label><button id="export" disabled>导出当前资产三视图 PNG</button><button id="exportJson" disabled>导出灰盒定位 JSON</button><p id="notes"></p><p id="status">正在载入 Three.js；若失败请检查 CDN 及 WebGL。</p></section>
+<section><h2>几何正交三视图</h2><small>三张图共用相机目标及米制比例；正视从南看，东侧视从东看，顶视北上东右。组合图不能替代独立资产图。</small><div id="views"><div class="view" id="front"><b>南正视</b></div><div class="view" id="side"><b>东侧视</b></div><div class="view" id="top"><b>俯视</b></div></div></section>
+<section><h2>轴测关系参考</h2><div id="perspective"></div></section><section><b>尚未确认</b><p>原全景为透视图，不能直接推算世界朝向。候选楼梯仅测试沿西侧与屋顶相邻的布置，顶层栏杆开口及支撑需复核。泳池候选的 24×12 米是试算外包；展板的 16×12 米净区与池沿及外包存在口径冲突。落水湾开口、宽台阶归属及独立上岸路线待制作人确认；不得据此直接重建 Blender。水面只作区域显示。历史模型仅从参数复现，不是原 GLB。</p></section></main>
+<script type="module">
+import * as T from "three";
+const $=id=>document.getElementById(id);
+const C={tower:0xb6bdc4,roof:0x366da7,trim:0xe5b241,stairs:0xd1d5db,rail:0x438da9,wall:0xd9c6a4,main:0x4fa9d2,landing:0x70cbd8,steel:0x65778a,anchor:0xe99027};
+const ids=["WP-002","WP-003","WP-004","WP-007","WP-008-A","WP-008-B","WP-008-C","slideRef"];
+// Three coordinates in metres: X east, Y up, Z south. All entries are explicit draft primitives.
+function data(variant){
+ const g=Object.fromEntries(ids.map(id=>[id,[]]));
+ const box=(id,x0,x1,z0,z1,y0,y1,color)=>{if(!(x1>x0&&z1>z0&&y1>y0))throw Error("invalid box "+id);g[id].push({kind:"box",bounds:[x0,x1,z0,z1,y0,y1],color})};
+ const rod=(id,a,b,r,color)=>g[id].push({kind:"rod",a,b,r,color});
+ const tower="WP-002",st="WP-003",ra="WP-004",pool="WP-007",step="WP-008-A",exit="WP-008-B",lad="WP-008-C";
+ const old=variant==="old",dz=old?0:-5.2;
+ box(tower,6.32,12,0,14,9.68,10,C.tower);
+ box(tower,6.45,11.7,.12,9.35,12.33,12.57,C.tower);
+ box(tower,6.65,11.5,.32,9.15,12.57,12.87,C.roof);
+ for(const [x,z] of [[6.9,8.75],[11.24,8.75],[6.9,.69],[11.24,.69],[8.94,13.27],[11.22,13.27]])box(tower,x-.22,x+.22,z-.22,z+.22,0,z===13.27?9.68:12.33,C.tower);
+ for(const [x,z,h] of [[.34,13.55,7.18],[.34,10.04,7.18],[8.48,9.42,4.68],[8.48,13.52,4.68]])box(tower,x-.18,x+.18,z+dz-.18,z+dz+.18,0,h,C.tower);
+ const rails=[];
+ for(let i=0;i<4;i++){
+  const start=i%2?2.4:6.32,end=i%2?6.32:2.4,d=Math.sign(end-start),z=(i%2?10.7:12.9)+dz,low=i*2.5;
+  for(let j=0;j<14;j++){const a=start+d*j*.28,b=start+d*(j+1)*.28,h=low+(j+1)*2.5/15;box(st,Math.min(a,b),Math.max(a,b),z-1,z+1,Math.max(0,h-.34),h,C.stairs);}
+  for(const side of [-1,1]){const zz=z+side*.95;rod(ra,[start,low+1.1,zz],[end,low+3.6,zz],.045,C.rail);for(let j=0;j<=4;j++){const t=j/4,x=start+(end-start)*t,h=low+2.5*t;rod(ra,[x,h,zz],[x,h+1.1,zz],.045,C.rail);}}
+ }
+ for(let i=1;i<=3;i++){const x0=i%2?0:6.32,x1=i%2?2.4:8.72,h=i*2.5,z0=9.7+dz,z1=13.9+dz;box(st,x0,x1,z0,z1,h-.32,h,C.trim);const outer=i%2?x0:x1;rod(ra,[outer,h+1.1,z0],[outer,h+1.1,z1],.045,C.rail);for(const z of [z0,z1]){rod(ra,[x0,h+1.1,z],[x1,h+1.1,z],.045,C.rail);rod(ra,[outer,h,z],[outer,h+1.1,z],.045,C.rail);}}
+ // Top deck guards use proposed stair opening. They are only railing proxies.
+ for(const [a,b] of [[[6.32,11.1,0],[12,11.1,0]],[[6.32,11.1,14],[12,11.1,14]],[[12,11.1,0],[12,11.1,4.53]],[[12,11.1,6.27],[12,11.1,14]],[[6.32,11.1,0],[6.32,11.1,9.7+dz]],[[6.32,11.1,11.7+dz],[6.32,11.1,14]]])rod(ra,a,b,.045,C.rail);
+ rod("slideRef",[12,10,5.4],[14,10,5.4],.12,C.anchor);
+ // Pool layout is positioned relative to the unchanged outlet. Candidate dimensions are trials.
+ const x0=28,x1=old?56:52,z0=old?3:4,z1=old?26:16,t=old?.24:.4,base=-1.35,landBase=old?-1.5:-1.2,deck=.15;
+ const floor=(a,b,c,d,h,color)=>box(pool,a,b,c,d,h-.18,h,color);
+ const wall=(a,b,c,d,top=.15)=>box(pool,a,b,c,d,Math.min(base,landBase)-.18,top,C.wall);
+ floor(x0+t,x1-t,z0+t,z1-t,Math.min(base,landBase),C.main);
+ // Water-region proxies deliberately avoid the divider; these show topology, not actual water meshes.
+ const bay=old?[28.24,37.85,9.15,18.85]:[28.4,34.4,7.883541,12.883541];
+ if(old){
+  floor(28.24,55.76,3.24,8.85,base,C.main);floor(28.24,55.76,19.15,25.76,base,C.main);floor(38.15,55.76,8.85,19.15,base,C.main);
+  wall(28.24,38.15,8.85,9.15,.22);wall(28.24,38.15,18.85,19.15,.22);wall(37.85,38.15,9.15,18.85,.22);
+ }else if(variant==="concept"){
+  floor(34.55,51.6,4.4,15.6,base,C.main);floor(28.4,34.55,4.4,7.583541,base,C.main);floor(28.4,34.55,13.183541,15.6,base,C.main);
+  wall(28.4,34.55,7.583541,7.883541,.22);wall(28.4,34.55,12.883541,13.183541,.22);
+ }else{
+  // Straight full-height-in-plan divider is an interpretation of the contradictory old sheet.
+  floor(34.55,51.6,4.4,15.6,base,C.main);wall(34.25,34.55,4.4,15.6,.22);
+ }
+ floor(...bay,landBase,C.landing);
+ const a=old?28.9:29,b=old?34.9:33.2,steps=old?10:5,rise=(deck-base)/steps,tread=old?.38:.6;
+ wall(x0,x1,z0,z0+t);wall(x1-t,x1,z0+t,z1-t);
+ wall(x0,a,z1-t,z1);wall(b,x1,z1-t,z1);
+ if(old){wall(x0,x0+t,z0+t,16.1);wall(x0,x0+t,18.2,z1-t);}else wall(x0,x0+t,z0+t,z1-t);
+ for(let j=0;j<steps;j++){const h=deck-j*rise,zz=z1-j*tread;box(step,a,b,zz-tread,zz,base-.1,h,C.stairs);}
+ for(const xx of [a+.15,b-.15])rod(step,[xx,deck+.85,z1],[xx,base+.95,z1-steps*tread],.04,C.steel);
+ if(old){for(let j=0;j<11;j++){const h=deck-j*.15;box(exit,x0+j*.36,x0+(j+1)*.36,16.1,18.2,-1.55,h,C.stairs);}}
+ const lx=old?48:44,span=old?.67:.87,rung=old?.28:.30;
+ for(const xx of [lx-span/2,lx+span/2]){rod(lad,[xx,-1.12,z0+.62],[xx,.94,z0+.62],.035,C.steel);rod(lad,[xx,.94,z0+.62],[xx,.94,z0-.45],.035,C.steel);rod(lad,[xx,.94,z0-.45],[xx,deck,z0-.45],.035,C.steel);}
+ for(let j=0;j<5;j++)rod(lad,[lx-span/2,-j*rung,z0+.62],[lx+span/2,-j*rung,z0+.62],.025,C.steel);
+ rod("slideRef",[28.589098,.63,10.3835411],[31.239098,0,10.3835411],.09,C.anchor);
+ return g;
+}
+const areas={towerAssembly:["WP-002","WP-003","WP-004"],poolAssembly:["WP-007","WP-008-A","WP-008-B","WP-008-C"]};
+const dirs={front:[0,0,1],side:[1,0,0],top:[0,1,0],perspective:[1,.85,1.15]};
+const names={front:"南正视 · X东向右 / Y高",side:"东侧视 · 北向右 / Y高",top:"俯视 · 北上东右",perspective:"轴测关系"};
+let renderers={},latest=null,scene=null;
+function makeScene(g,selected,context){
+ const s=new T.Scene();s.background=new T.Color(0xf5f7f9);s.add(new T.HemisphereLight(0xffffff,0xa0a7b0,2));const sun=new T.DirectionalLight(0xffffff,2);sun.position.set(16,35,22);s.add(sun);
+ const bounds=new T.Box3();const isTower=selected.some(x=>areas.towerAssembly.includes(x));
+ for(const id of [...(isTower?areas.towerAssembly:areas.poolAssembly),"slideRef"]){
+  if(!selected.includes(id)&&!context)continue;
+  const group=new T.Group();group.name=id;s.add(group);
+  for(const p of g[id]){
+   if(id==="slideRef"&&((isTower&&p.a[0]>20)||(!isTower&&p.a[0]<20)))continue;
+   const mat=new T.MeshStandardMaterial({color:selected.includes(id)?p.color:0xa5adb7,transparent:!selected.includes(id),opacity:selected.includes(id)?1:.28});
+   let m;if(p.kind==="box"){const [x0,x1,z0,z1,y0,y1]=p.bounds;m=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);}
+   else{const a=new T.Vector3(...p.a),b=new T.Vector3(...p.b),d=b.clone().sub(a);m=new T.Mesh(new T.CylinderGeometry(p.r,p.r,d.length(),10),mat);m.position.copy(a.clone().add(b).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());}
+   group.add(m);
+   if(p.kind==="box"){const e=new T.LineSegments(new T.EdgesGeometry(m.geometry),new T.LineBasicMaterial({color:0x536475,transparent:true,opacity:selected.includes(id)?.24:.1}));m.add(e);}
+  }
+  if(selected.includes(id)&&group.children.length)bounds.union(new T.Box3().setFromObject(group));
+ }
+ return {scene:s,bounds};
+}
+function dispose(s){if(!s)return;s.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});}
+function redraw(){
+ $("export").disabled=true;$("exportJson").disabled=true;
+ const v=$("variant").value,id=$("asset").value,selected=areas[id]||[id],g=data(v),ctx=$("context").checked;
+ dispose(scene);const made=makeScene(g,selected,ctx);scene=made.scene;
+ if(made.bounds.isEmpty()){$("status").textContent="当前候选没有该独立回程设施；不代表已批准取消。";for(const k in renderers){renderers[k].clear();}return;}
+ const center=made.bounds.getCenter(new T.Vector3()),size=made.bounds.getSize(new T.Vector3());
+ const span=Math.max(size.x,size.y,size.z,1)*1.35;
+ for(const k of Object.keys(dirs)){
+  const r=renderers[k],aspect=r.domElement.width/r.domElement.height;
+  const cam=new T.OrthographicCamera(-span*aspect/2,span*aspect/2,span/2,-span/2,.01,400);
+  cam.position.copy(center).add(new T.Vector3(...dirs[k]).normalize().multiplyScalar(100));cam.up.set(...(k==="top"?[0,0,-1]:[0,1,0]));cam.lookAt(center);cam.updateProjectionMatrix();r.render(scene,cam);
+ }
+ latest={variant:v,asset:id,selected,center:center.toArray(),span,data:g};
+ $("notes").textContent=(v==="old"?"历史参数简化复现":v==="concept"?"候选 A：楼梯沿塔西侧向北移5.2m试排；落水湾朝主池开放":"候选 B：同一楼梯试排；泳池直墙分区，回程待解决")+"。几何边界尺寸约 "+size.toArray().map(n=>n.toFixed(2)).join(" × ")+" m（X、Y高、Z）。";
+ $("status").textContent="WebGL 绘制已完成 · 同一资产三视图同尺度 · 灰盒草案，非验收结果";$("export").disabled=false;$("exportJson").disabled=false;
+}
+function download(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function start(){
+ for(const k of Object.keys(dirs)){const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(800,660,false);$(k).append(r.domElement);renderers[k]=r;}
+ for(const id of ["variant","asset","context"])$(id).addEventListener("change",redraw);
+ $("export").addEventListener("click",()=>{if(!latest)return;const c=document.createElement("canvas");c.width=2400;c.height=760;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#193348";x.font="28px sans-serif";x.fillText(latest.asset+" / "+latest.variant+" · 未确认灰盒 · 米制",20,32);["front","side","top"].forEach((k,i)=>{x.drawImage(renderers[k].domElement,i*800,52);x.font="24px sans-serif";x.fillText(names[k],i*800+12,738);});c.toBlob(b=>{if(b)download(b,latest.asset+"-"+latest.variant+"-orthographic.png");},"image/png");});
+ $("exportJson").addEventListener("click",()=>{if(!latest)return;download(new Blob([JSON.stringify({status:"unconfirmed-draft",units:"m",axes:"X east / Y up / Z south",designToThree:"(x,z,-y)",variant:latest.variant,asset:latest.asset,selected:latest.selected,orthographic:{center:latest.center,verticalSpan:latest.span,directions:dirs},groups:Object.fromEntries(latest.selected.map(id=>[id,latest.data[id]]))},null,2)],{type:"application/json"}),latest.asset+"-"+latest.variant+"-placement.json");});
+ redraw();
+}
+try{start()}catch(e){$("status").textContent="WebGL / 场景初始化失败："+e.message;}
+</script></body></html>
