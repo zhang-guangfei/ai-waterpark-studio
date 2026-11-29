@@ -1,10 +1,10 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-008-A",
-  "status": "unconfirmed",
+  "status": "restoration-draft-unverified",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
-  "source": "全景概念图-v02.png; historical parameter records; candidates not approved",
+  "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "主池宽台阶",
   "observed": "全景近侧左端宽台阶、两侧金属扶手；相邻低墙不能堵住入水路线。",
   "unknown": "准确踏级、宽深和标高，展板5级仅建议。",
@@ -271,105 +271,10 @@
         "color": 6649738,
         "part": "handrails"
       }
-    ],
-    "sheet": [
-      {
-        "kind": "box",
-        "bounds": [
-          29,
-          33.2,
-          15.4,
-          16,
-          -1.4500000000000002,
-          0.15
-        ],
-        "color": 13751771,
-        "part": "steps"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          29,
-          33.2,
-          14.8,
-          15.4,
-          -1.4500000000000002,
-          -0.15
-        ],
-        "color": 13751771,
-        "part": "steps"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          29,
-          33.2,
-          14.200000000000001,
-          14.8,
-          -1.4500000000000002,
-          -0.44999999999999996
-        ],
-        "color": 13751771,
-        "part": "steps"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          29,
-          33.2,
-          13.6,
-          14.2,
-          -1.4500000000000002,
-          -0.7499999999999999
-        ],
-        "color": 13751771,
-        "part": "steps"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          29,
-          33.2,
-          13,
-          13.6,
-          -1.4500000000000002,
-          -1.05
-        ],
-        "color": 13751771,
-        "part": "steps"
-      },
-      {
-        "kind": "rod",
-        "a": [
-          29.15,
-          1,
-          16
-        ],
-        "b": [
-          29.15,
-          -0.40000000000000013,
-          13
-        ],
-        "r": 0.04,
-        "color": 6649738,
-        "part": "handrails"
-      },
-      {
-        "kind": "rod",
-        "a": [
-          33.050000000000004,
-          1,
-          16
-        ],
-        "b": [
-          33.050000000000004,
-          -0.40000000000000013,
-          13
-        ],
-        "r": 0.04,
-        "color": 6649738,
-        "part": "handrails"
-      }
     ]
+  },
+  "variant_roles": {
+    "concept": "唯一视觉目标下的未核实几何草案；不得直接用于Blender",
+    "old": "历史参数简化复现；禁止作为设计依据"
   }
 }

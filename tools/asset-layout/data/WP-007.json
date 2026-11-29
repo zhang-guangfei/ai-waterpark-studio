@@ -1,10 +1,10 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-007",
-  "status": "unconfirmed",
+  "status": "restoration-draft-unverified",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
-  "source": "全景概念图-v02.png; historical parameter records; candidates not approved",
+  "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "泳池本体",
   "observed": "全景可见滑道落水处两条短低墙与相邻主池，落水区开口关系需对照；台阶位于其近侧旁边。",
   "unknown": "遮挡部分、净尺寸、分隔墙高度与端点；24×12m试算不冻结。",
@@ -350,125 +350,10 @@
         "color": 14272164,
         "part": "outer-wall"
       }
-    ],
-    "sheet": [
-      {
-        "kind": "box",
-        "bounds": [
-          28.4,
-          51.6,
-          4.4,
-          15.6,
-          -1.53,
-          -1.35
-        ],
-        "color": 5220818,
-        "part": "main-floor"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          34.55,
-          51.6,
-          4.4,
-          15.6,
-          -1.53,
-          -1.35
-        ],
-        "color": 5220818,
-        "part": "main-floor"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          34.25,
-          34.55,
-          4.4,
-          15.6,
-          -1.53,
-          0.22
-        ],
-        "color": 14272164,
-        "part": "divider"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          28.4,
-          34.4,
-          7.883541,
-          12.883541,
-          -1.38,
-          -1.2
-        ],
-        "color": 7392216,
-        "part": "landing-floor"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          28,
-          52,
-          4,
-          4.4,
-          -1.53,
-          0.15
-        ],
-        "color": 14272164,
-        "part": "outer-wall"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          51.6,
-          52,
-          4.4,
-          15.6,
-          -1.53,
-          0.15
-        ],
-        "color": 14272164,
-        "part": "outer-wall"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          28,
-          29,
-          15.6,
-          16,
-          -1.53,
-          0.15
-        ],
-        "color": 14272164,
-        "part": "outer-wall"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          33.2,
-          52,
-          15.6,
-          16,
-          -1.53,
-          0.15
-        ],
-        "color": 14272164,
-        "part": "outer-wall"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          28,
-          28.4,
-          4.4,
-          15.6,
-          -1.53,
-          0.15
-        ],
-        "color": 14272164,
-        "part": "outer-wall"
-      }
     ]
+  },
+  "variant_roles": {
+    "concept": "唯一视觉目标下的未核实几何草案；不得直接用于Blender",
+    "old": "历史参数简化复现；禁止作为设计依据"
   }
 }
