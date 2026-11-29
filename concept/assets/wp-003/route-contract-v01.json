@@ -1,0 +1,116 @@
+{
+  "asset_id": "WP-003",
+  "status": "producer-confirmed-route-only",
+  "source": "制作人最新确认：北上，右拐，东上，左拐，西上，右拐，东上",
+  "units": "m",
+  "design_axes": {
+    "east": "+X",
+    "north": "+Y",
+    "up": "+Z"
+  },
+  "three_axes": {
+    "east": "+X",
+    "north": "-Z",
+    "up": "+Y"
+  },
+  "flights": [
+    {
+      "id": "Flight-01",
+      "design_forward": [
+        0,
+        1,
+        0
+      ],
+      "three_forward": [
+        0,
+        0,
+        -1
+      ],
+      "elevation_provisional": [
+        0,
+        2.5
+      ]
+    },
+    {
+      "id": "Flight-02",
+      "design_forward": [
+        1,
+        0,
+        0
+      ],
+      "three_forward": [
+        1,
+        0,
+        0
+      ],
+      "elevation_provisional": [
+        2.5,
+        5
+      ]
+    },
+    {
+      "id": "Flight-03",
+      "design_forward": [
+        -1,
+        0,
+        0
+      ],
+      "three_forward": [
+        -1,
+        0,
+        0
+      ],
+      "elevation_provisional": [
+        5,
+        7.5
+      ]
+    },
+    {
+      "id": "Flight-04",
+      "design_forward": [
+        1,
+        0,
+        0
+      ],
+      "three_forward": [
+        1,
+        0,
+        0
+      ],
+      "elevation_provisional": [
+        7.5,
+        10
+      ]
+    }
+  ],
+  "landings": [
+    {
+      "id": "Landing-01",
+      "turn": "right",
+      "degrees": 90
+    },
+    {
+      "id": "Landing-02",
+      "turn": "left",
+      "degrees": 180
+    },
+    {
+      "id": "Landing-03",
+      "turn": "right",
+      "degrees": 180
+    }
+  ],
+  "confirmed": [
+    "flight direction sequence",
+    "landing turn sequence"
+  ],
+  "pending": [
+    "world coordinates",
+    "landing dimensions",
+    "tower connection",
+    "clearance",
+    "concept camera matching",
+    "greybox approval",
+    "whitebox approval"
+  ]
+}

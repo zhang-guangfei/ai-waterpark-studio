@@ -7,7 +7,7 @@
   "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "折返楼梯",
   "observed": "全景可见四个交替斜梯段、三个折返平台，位于塔楼可见左前侧；方向须相对滑道及池岸配准。",
-  "unknown": "制作人再次指出灰盒错误；原图未标世界北向。需要由全景可见的外露四段折返路线、三处左右交替平台、近池地面入口、塔顶连接与滑道相对关系重新配准，不再采用向北平移5.2m作为修复。",
+  "unknown": "方向和转向已由制作人确认：北、右转、东、左折返、西、右折返、东；旧试排仍被否决。绝对位置、平台尺寸、塔楼连接和实际灰盒待重新验证。",
   "variants": {
     "old": [
       {
@@ -1604,6 +1604,122 @@
           213.5
         ]
       }
+    ]
+  },
+  "confirmed_route": {
+    "asset_id": "WP-003",
+    "status": "producer-confirmed-route-only",
+    "source": "制作人最新确认：北上，右拐，东上，左拐，西上，右拐，东上",
+    "units": "m",
+    "design_axes": {
+      "east": "+X",
+      "north": "+Y",
+      "up": "+Z"
+    },
+    "three_axes": {
+      "east": "+X",
+      "north": "-Z",
+      "up": "+Y"
+    },
+    "flights": [
+      {
+        "id": "Flight-01",
+        "design_forward": [
+          0,
+          1,
+          0
+        ],
+        "three_forward": [
+          0,
+          0,
+          -1
+        ],
+        "elevation_provisional": [
+          0,
+          2.5
+        ]
+      },
+      {
+        "id": "Flight-02",
+        "design_forward": [
+          1,
+          0,
+          0
+        ],
+        "three_forward": [
+          1,
+          0,
+          0
+        ],
+        "elevation_provisional": [
+          2.5,
+          5
+        ]
+      },
+      {
+        "id": "Flight-03",
+        "design_forward": [
+          -1,
+          0,
+          0
+        ],
+        "three_forward": [
+          -1,
+          0,
+          0
+        ],
+        "elevation_provisional": [
+          5,
+          7.5
+        ]
+      },
+      {
+        "id": "Flight-04",
+        "design_forward": [
+          1,
+          0,
+          0
+        ],
+        "three_forward": [
+          1,
+          0,
+          0
+        ],
+        "elevation_provisional": [
+          7.5,
+          10
+        ]
+      }
+    ],
+    "landings": [
+      {
+        "id": "Landing-01",
+        "turn": "right",
+        "degrees": 90
+      },
+      {
+        "id": "Landing-02",
+        "turn": "left",
+        "degrees": 180
+      },
+      {
+        "id": "Landing-03",
+        "turn": "right",
+        "degrees": 180
+      }
+    ],
+    "confirmed": [
+      "flight direction sequence",
+      "landing turn sequence"
+    ],
+    "pending": [
+      "world coordinates",
+      "landing dimensions",
+      "tower connection",
+      "clearance",
+      "concept camera matching",
+      "greybox approval",
+      "whitebox approval"
     ]
   }
 }
