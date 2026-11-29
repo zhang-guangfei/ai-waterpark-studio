@@ -1,13 +1,13 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-002",
-  "status": "stair-interface-recheck",
+  "status": "tower-graybox-v06-review",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
   "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "塔楼主体",
   "observed": "全景中灰色柱梁、蓝色屋顶、黄色平台边。塔与楼梯分离出图。",
-  "unknown": "保留主体代理，移除过时楼梯支撑代理；待依据新梯段设计连接和支撑，不代表实际塔楼结构修改。",
+  "unknown": "屋顶挑檐、层叠高度、柱截面和支撑位置为新试排；需全景同视角核对及玩家净空检查。顶层10m、滑道入口和平台平面保持。",
   "variants": {
     "old": [
       {
@@ -188,120 +188,280 @@
           12,
           0,
           14,
-          9.68,
-          10
+          9.55,
+          9.85
         ],
-        "color": 11976132,
+        "color": 12106169,
         "part": "deck"
       },
       {
         "kind": "box",
         "bounds": [
-          6.45,
-          11.7,
-          0.12,
-          9.35,
-          12.33,
+          6.32,
+          12,
+          0,
+          14,
+          9.85,
+          10
+        ],
+        "color": 15119432,
+        "part": "deck"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          5.05,
+          12.6,
+          -0.35,
+          10.35,
+          12.25,
           12.57
         ],
-        "color": 11976132,
+        "color": 14605268,
         "part": "roof"
       },
       {
         "kind": "box",
         "bounds": [
-          6.65,
-          11.5,
-          0.32,
-          9.15,
+          5.35,
+          12.3,
+          -0.05,
+          10.05,
           12.57,
+          12.75
+        ],
+        "color": 3304101,
+        "part": "roof"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          6.25,
+          11.4,
+          0.65,
+          9.35,
+          12.75,
           12.87
         ],
-        "color": 3567015,
+        "color": 3304101,
         "part": "roof"
       },
       {
         "kind": "box",
         "bounds": [
-          6.680000000000001,
-          7.12,
-          8.53,
-          8.97,
-          0,
-          12.33
+          7.1,
+          10.55,
+          1.35,
+          8.65,
+          12.87,
+          13.05
         ],
-        "color": 11976132,
+        "color": 3304101,
+        "part": "roof"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          6.58,
+          7.22,
+          8.23,
+          8.87,
+          0,
+          12.25
+        ],
+        "color": 12106169,
         "part": "main-columns"
       },
       {
         "kind": "box",
         "bounds": [
-          11.02,
-          11.46,
-          8.53,
-          8.97,
+          10.92,
+          11.56,
+          8.23,
+          8.87,
           0,
-          12.33
+          12.25
         ],
-        "color": 11976132,
+        "color": 12106169,
         "part": "main-columns"
       },
       {
         "kind": "box",
         "bounds": [
-          6.680000000000001,
-          7.12,
-          0.47,
-          0.9099999999999999,
+          6.58,
+          7.22,
+          0.37,
+          1.01,
           0,
-          12.33
+          12.25
         ],
-        "color": 11976132,
+        "color": 12106169,
         "part": "main-columns"
       },
       {
         "kind": "box",
         "bounds": [
-          11.02,
-          11.46,
-          0.47,
-          0.9099999999999999,
+          10.92,
+          11.56,
+          0.37,
+          1.01,
           0,
-          12.33
+          12.25
         ],
-        "color": 11976132,
+        "color": 12106169,
         "part": "main-columns"
       },
       {
         "kind": "box",
         "bounds": [
-          8.719999999999999,
-          9.16,
-          13.049999999999999,
-          13.49,
+          8.83,
+          9.47,
+          12.95,
+          13.59,
           0,
-          9.68
+          9.55
         ],
-        "color": 11976132,
+        "color": 12106169,
         "part": "main-columns"
       },
       {
         "kind": "box",
         "bounds": [
-          11,
-          11.440000000000001,
-          13.049999999999999,
-          13.49,
+          10.9,
+          11.54,
+          12.95,
+          13.59,
           0,
-          9.68
+          9.55
         ],
-        "color": 11976132,
+        "color": 12106169,
         "part": "main-columns"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          0.38,
+          0.9,
+          12.04,
+          12.56,
+          0,
+          2.18
+        ],
+        "color": 12106169,
+        "part": "landing-1-support"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          1.69,
+          2.21,
+          12.04,
+          12.56,
+          0,
+          2.18
+        ],
+        "color": 12106169,
+        "part": "landing-1-support"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          7.59,
+          8.21,
+          9.34,
+          9.96,
+          0,
+          4.68
+        ],
+        "color": 12106169,
+        "part": "landing-2-support"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          7.59,
+          8.21,
+          12.54,
+          13.16,
+          0,
+          4.68
+        ],
+        "color": 12106169,
+        "part": "landing-2-support"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          0.31,
+          0.93,
+          6.84,
+          7.46,
+          0,
+          7.18
+        ],
+        "color": 12106169,
+        "part": "landing-3-support"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          0.31,
+          0.93,
+          10.09,
+          10.71,
+          0,
+          7.18
+        ],
+        "color": 12106169,
+        "part": "landing-3-support"
       }
     ]
   },
   "variant_roles": {
-    "concept": "唯一视觉目标下的未核实几何草案；不得直接用于Blender",
+    "concept": "依据全景修改屋顶与柱体比例、增加新楼梯平台支撑的灰盒V06草案，未验收",
     "old": "历史参数简化复现；禁止作为设计依据"
+  },
+  "revision": "V06",
+  "geometry_checks": {
+    "tower_stair_positive_aabb_overlap": [],
+    "landing_supports": [
+      {
+        "part": "landing-1-support",
+        "touchesUnderside": true,
+        "insidePlan": true
+      },
+      {
+        "part": "landing-1-support",
+        "touchesUnderside": true,
+        "insidePlan": true
+      },
+      {
+        "part": "landing-2-support",
+        "touchesUnderside": true,
+        "insidePlan": true
+      },
+      {
+        "part": "landing-2-support",
+        "touchesUnderside": true,
+        "insidePlan": true
+      },
+      {
+        "part": "landing-3-support",
+        "touchesUnderside": true,
+        "insidePlan": true
+      },
+      {
+        "part": "landing-3-support",
+        "touchesUnderside": true,
+        "insidePlan": true
+      }
+    ],
+    "slide_entry_preserved": [
+      12,
+      10,
+      5.4
+    ],
+    "deck_top": 10,
+    "roof_max_y": 13.05
   }
 }
