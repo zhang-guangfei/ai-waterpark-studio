@@ -1,0 +1,813 @@
+{
+  "schema": "wp007_pool_regions_v1",
+  "version": "v03",
+  "unit": "m",
+  "loop_convention": "Implicitly closed, CCW in Blender XY. Godot world X/Z mapping reflects the second coordinate.",
+  "coordinates": {
+    "blender": "X east, Y north, Z up, shared tower northwest ground origin",
+    "godot_world_offset": [
+      10.0,
+      0.0,
+      10.0
+    ],
+    "convert": "(x,z,-y) plus offset"
+  },
+  "placement": {
+    "dry_datum_m": 0,
+    "water_z_m": 0,
+    "rim_z_m": 0.15,
+    "floor_thickness_m": 0.24,
+    "wall_thickness_m": 0.24
+  },
+  "pool_envelope": {
+    "blender_local_xy": [
+      [
+        28.0,
+        -26.0
+      ],
+      [
+        56.0,
+        -26.0
+      ],
+      [
+        56.0,
+        -3.0
+      ],
+      [
+        28.0,
+        -3.0
+      ]
+    ],
+    "godot_world_xz": [
+      [
+        38.0,
+        36.0
+      ],
+      [
+        66.0,
+        36.0
+      ],
+      [
+        66.0,
+        13.0
+      ],
+      [
+        38.0,
+        13.0
+      ]
+    ],
+    "area_m2": 644.0
+  },
+  "ground_cutout": {
+    "blender_local_xy": [
+      [
+        28.0,
+        -26.0
+      ],
+      [
+        56.0,
+        -26.0
+      ],
+      [
+        56.0,
+        -3.0
+      ],
+      [
+        28.0,
+        -3.0
+      ]
+    ],
+    "godot_world_xz": [
+      [
+        38.0,
+        36.0
+      ],
+      [
+        66.0,
+        36.0
+      ],
+      [
+        66.0,
+        13.0
+      ],
+      [
+        38.0,
+        13.0
+      ]
+    ],
+    "area_m2": 644.0,
+    "min_cut_z_m": -1.74,
+    "instruction": "Keep ground faces out of this opening; tie to local aprons without raising original tower feet."
+  },
+  "shore": {
+    "west_return": {
+      "blender_local_xy": [
+        [
+          23.6,
+          -18.2
+        ],
+        [
+          28.0,
+          -18.2
+        ],
+        [
+          28.0,
+          -16.1
+        ],
+        [
+          23.6,
+          -16.1
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          33.6,
+          28.2
+        ],
+        [
+          38.0,
+          28.2
+        ],
+        [
+          38.0,
+          26.1
+        ],
+        [
+          33.6,
+          26.1
+        ]
+      ],
+      "area_m2": 9.24
+    },
+    "south_apron": {
+      "blender_local_xy": [
+        [
+          28.0,
+          -27.26
+        ],
+        [
+          56.0,
+          -27.26
+        ],
+        [
+          56.0,
+          -26.0
+        ],
+        [
+          28.0,
+          -26.0
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          38.0,
+          37.26
+        ],
+        [
+          66.0,
+          37.26
+        ],
+        [
+          66.0,
+          36.0
+        ],
+        [
+          38.0,
+          36.0
+        ]
+      ],
+      "area_m2": 35.28
+    },
+    "north_apron": {
+      "blender_local_xy": [
+        [
+          28.0,
+          -3.0
+        ],
+        [
+          56.0,
+          -3.0
+        ],
+        [
+          56.0,
+          -1.75
+        ],
+        [
+          28.0,
+          -1.75
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          38.0,
+          13.0
+        ],
+        [
+          66.0,
+          13.0
+        ],
+        [
+          66.0,
+          11.75
+        ],
+        [
+          38.0,
+          11.75
+        ]
+      ],
+      "area_m2": 35.0
+    },
+    "east_apron": {
+      "blender_local_xy": [
+        [
+          56.0,
+          -25.986
+        ],
+        [
+          57.1,
+          -25.986
+        ],
+        [
+          57.1,
+          -3.014
+        ],
+        [
+          56.0,
+          -3.014
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          66.0,
+          35.986
+        ],
+        [
+          67.1,
+          35.986
+        ],
+        [
+          67.1,
+          13.014
+        ],
+        [
+          66.0,
+          13.014
+        ]
+      ],
+      "area_m2": 25.2692
+    },
+    "future_south_return_reserved": {
+      "blender_local_xy": [
+        [
+          38.0,
+          -30.0
+        ],
+        [
+          46.0,
+          -30.0
+        ],
+        [
+          46.0,
+          -26.0
+        ],
+        [
+          38.0,
+          -26.0
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          48.0,
+          40.0
+        ],
+        [
+          56.0,
+          40.0
+        ],
+        [
+          56.0,
+          36.0
+        ],
+        [
+          48.0,
+          36.0
+        ]
+      ],
+      "area_m2": 32.0
+    }
+  },
+  "main": {
+    "clear_walls_outline": {
+      "blender_local_xy": [
+        [
+          28.24,
+          -25.76
+        ],
+        [
+          55.76,
+          -25.76
+        ],
+        [
+          55.76,
+          -3.24
+        ],
+        [
+          28.24,
+          -3.24
+        ],
+        [
+          28.24,
+          -8.85
+        ],
+        [
+          38.15,
+          -8.85
+        ],
+        [
+          38.15,
+          -19.15
+        ],
+        [
+          28.24,
+          -19.15
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          38.24,
+          35.76
+        ],
+        [
+          65.76,
+          35.76
+        ],
+        [
+          65.76,
+          13.24
+        ],
+        [
+          38.24,
+          13.24
+        ],
+        [
+          38.24,
+          18.85
+        ],
+        [
+          48.15,
+          18.85
+        ],
+        [
+          48.15,
+          29.15
+        ],
+        [
+          38.24,
+          29.15
+        ]
+      ],
+      "area_m2": 517.6774
+    },
+    "wet_surface": {
+      "blender_local_xy": [
+        [
+          28.24,
+          -25.76
+        ],
+        [
+          28.9,
+          -25.76
+        ],
+        [
+          28.9,
+          -25.34
+        ],
+        [
+          34.9,
+          -25.34
+        ],
+        [
+          34.9,
+          -25.76
+        ],
+        [
+          55.76,
+          -25.76
+        ],
+        [
+          55.76,
+          -3.24
+        ],
+        [
+          28.24,
+          -3.24
+        ],
+        [
+          28.24,
+          -8.85
+        ],
+        [
+          38.15,
+          -8.85
+        ],
+        [
+          38.15,
+          -19.15
+        ],
+        [
+          28.24,
+          -19.15
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          38.24,
+          35.76
+        ],
+        [
+          38.9,
+          35.76
+        ],
+        [
+          38.9,
+          35.34
+        ],
+        [
+          44.9,
+          35.34
+        ],
+        [
+          44.9,
+          35.76
+        ],
+        [
+          65.76,
+          35.76
+        ],
+        [
+          65.76,
+          13.24
+        ],
+        [
+          38.24,
+          13.24
+        ],
+        [
+          38.24,
+          18.85
+        ],
+        [
+          48.15,
+          18.85
+        ],
+        [
+          48.15,
+          29.15
+        ],
+        [
+          38.24,
+          29.15
+        ]
+      ],
+      "area_m2": 515.1574
+    },
+    "floor_z_m": -1.35,
+    "depth_m": 1.35,
+    "stairs": {
+      "inward_axis": "+Y",
+      "width_span_m": [
+        28.9,
+        34.9
+      ],
+      "rim_station_m": -26,
+      "stair_toe_m": -22.299999999999997,
+      "rise_m": 0.15,
+      "tread_m": 0.38,
+      "risers": 10,
+      "tread_levels": [
+        {
+          "station_min_m": -26,
+          "station_max_m": -25.72,
+          "z_m": 0.15
+        },
+        {
+          "station_min_m": -25.72,
+          "station_max_m": -25.34,
+          "z_m": 0.0
+        },
+        {
+          "station_min_m": -25.34,
+          "station_max_m": -24.96,
+          "z_m": -0.15
+        },
+        {
+          "station_min_m": -24.959999999999997,
+          "station_max_m": -24.58,
+          "z_m": -0.3
+        },
+        {
+          "station_min_m": -24.58,
+          "station_max_m": -24.2,
+          "z_m": -0.45
+        },
+        {
+          "station_min_m": -24.2,
+          "station_max_m": -23.82,
+          "z_m": -0.6
+        },
+        {
+          "station_min_m": -23.82,
+          "station_max_m": -23.44,
+          "z_m": -0.75
+        },
+        {
+          "station_min_m": -23.439999999999998,
+          "station_max_m": -23.06,
+          "z_m": -0.9
+        },
+        {
+          "station_min_m": -23.06,
+          "station_max_m": -22.68,
+          "z_m": -1.05
+        },
+        {
+          "station_min_m": -22.68,
+          "station_max_m": -22.3,
+          "z_m": -1.2
+        }
+      ],
+      "lower_floor_z_m": -1.35,
+      "dry_apron_depth_m": 1.26,
+      "outboard_transition_m": 0.95
+    }
+  },
+  "landing": {
+    "planning_outline": {
+      "blender_local_xy": [
+        [
+          28.0,
+          -19.0
+        ],
+        [
+          38.0,
+          -19.0
+        ],
+        [
+          38.0,
+          -9.0
+        ],
+        [
+          28.0,
+          -9.0
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          38.0,
+          29.0
+        ],
+        [
+          48.0,
+          29.0
+        ],
+        [
+          48.0,
+          19.0
+        ],
+        [
+          38.0,
+          19.0
+        ]
+      ],
+      "area_m2": 100.0
+    },
+    "clear_walls_outline": {
+      "blender_local_xy": [
+        [
+          28.24,
+          -18.85
+        ],
+        [
+          37.85,
+          -18.85
+        ],
+        [
+          37.85,
+          -9.15
+        ],
+        [
+          28.24,
+          -9.15
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          38.24,
+          28.85
+        ],
+        [
+          47.85,
+          28.85
+        ],
+        [
+          47.85,
+          19.15
+        ],
+        [
+          38.24,
+          19.15
+        ]
+      ],
+      "area_m2": 93.217
+    },
+    "wet_surface": {
+      "blender_local_xy": [
+        [
+          28.24,
+          -18.85
+        ],
+        [
+          37.85,
+          -18.85
+        ],
+        [
+          37.85,
+          -9.15
+        ],
+        [
+          28.24,
+          -9.15
+        ],
+        [
+          28.24,
+          -16.1
+        ],
+        [
+          28.62,
+          -16.1
+        ],
+        [
+          28.62,
+          -18.2
+        ],
+        [
+          28.24,
+          -18.2
+        ]
+      ],
+      "godot_world_xz": [
+        [
+          38.24,
+          28.85
+        ],
+        [
+          47.85,
+          28.85
+        ],
+        [
+          47.85,
+          19.15
+        ],
+        [
+          38.24,
+          19.15
+        ],
+        [
+          38.24,
+          26.1
+        ],
+        [
+          38.62,
+          26.1
+        ],
+        [
+          38.62,
+          28.2
+        ],
+        [
+          38.24,
+          28.2
+        ]
+      ],
+      "area_m2": 92.419
+    },
+    "water_floor_z_m": -1.5,
+    "depth_m": 1.5,
+    "stairs": {
+      "inward_axis": "+X",
+      "width_span_m": [
+        -18.2,
+        -16.1
+      ],
+      "rim_station_m": 28,
+      "stair_toe_m": 31.86,
+      "rise_m": 0.15,
+      "tread_m": 0.36,
+      "risers": 11,
+      "tread_levels": [
+        {
+          "station_min_m": 28,
+          "station_max_m": 28.26,
+          "z_m": 0.15
+        },
+        {
+          "station_min_m": 28.26,
+          "station_max_m": 28.62,
+          "z_m": 0.0
+        },
+        {
+          "station_min_m": 28.62,
+          "station_max_m": 28.98,
+          "z_m": -0.15
+        },
+        {
+          "station_min_m": 28.98,
+          "station_max_m": 29.34,
+          "z_m": -0.3
+        },
+        {
+          "station_min_m": 29.340000000000003,
+          "station_max_m": 29.700000000000003,
+          "z_m": -0.45
+        },
+        {
+          "station_min_m": 29.700000000000003,
+          "station_max_m": 30.060000000000002,
+          "z_m": -0.6
+        },
+        {
+          "station_min_m": 30.060000000000002,
+          "station_max_m": 30.42,
+          "z_m": -0.75
+        },
+        {
+          "station_min_m": 30.42,
+          "station_max_m": 30.78,
+          "z_m": -0.9
+        },
+        {
+          "station_min_m": 30.78,
+          "station_max_m": 31.14,
+          "z_m": -1.05
+        },
+        {
+          "station_min_m": 31.14,
+          "station_max_m": 31.5,
+          "z_m": -1.2
+        },
+        {
+          "station_min_m": 31.5,
+          "station_max_m": 31.86,
+          "z_m": -1.35
+        }
+      ],
+      "lower_floor_z_m": -1.5,
+      "dry_apron_depth_m": 1.55,
+      "outboard_transition_m": 1
+    },
+    "exit_direction_blender": [
+      -1,
+      0,
+      0
+    ]
+  },
+  "divider": {
+    "centerline_blender_xy": [
+      [
+        28,
+        -19
+      ],
+      [
+        38,
+        -19
+      ],
+      [
+        38,
+        -9
+      ],
+      [
+        28,
+        -9
+      ]
+    ],
+    "body_width_m": 0.3,
+    "cap_top_z_m": 0.22
+  },
+  "ladder": {
+    "center_x": 48,
+    "rail_centers": 0.67,
+    "rail_radius": 0.035,
+    "rung_radius": 0.025,
+    "rung_z": [
+      -1.12,
+      -0.84,
+      -0.56,
+      -0.28,
+      0
+    ],
+    "inner_y": -3.62,
+    "deck_y": -2.55,
+    "grip_z": 0.91
+  },
+  "water_display": "QA render geometry only; WP-009 should use the two independent wet outlines and tread elevations."
+}

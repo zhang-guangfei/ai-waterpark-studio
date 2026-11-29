@@ -1,0 +1,57 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [
+    "hidden back-to-back faces: WP007_Outer_Walls<->WP008_Landing_Stair (74 pairs) - delete to save tris",
+    "hidden back-to-back faces: WP007_Outer_Walls<->WP008_Main_Stair (64 pairs) - delete to save tris",
+    "hidden back-to-back faces: WP008_West_Exit_Deck<->WP008_Landing_Stair (6 pairs) - delete to save tris",
+    "hidden back-to-back faces: WP007_Perimeter_Coping<->WP008_Landing_Stair (6 pairs) - delete to save tris",
+    "hidden back-to-back faces: WP007_Perimeter_Coping<->WP008_Main_Stair (6 pairs) - delete to save tris",
+    "hidden back-to-back faces: WP007_Shore_South<->WP008_Main_Stair (5 pairs) - delete to save tris",
+    "hidden back-to-back faces: WP007_Outer_Walls<->WP007_Shore_East (3 pairs) - delete to save tris",
+    "hidden back-to-back faces: WP007_Outer_Walls<->WP007_Shore_North (3 pairs) - delete to save tris",
+    "hidden back-to-back faces: WP007_Outer_Walls<->WP007_Shore_South (2 pairs) - delete to save tris",
+    "asset lowest point z=-1.74 (not resting on ground plane z=0)"
+  ],
+  "ground_z": -1.74,
+  "zfighting": [],
+  "floating": [],
+  "back_to_back": [
+    {
+      "where": "WP007_Outer_Walls<->WP008_Landing_Stair",
+      "tri_pairs": 74
+    },
+    {
+      "where": "WP007_Outer_Walls<->WP008_Main_Stair",
+      "tri_pairs": 64
+    },
+    {
+      "where": "WP008_West_Exit_Deck<->WP008_Landing_Stair",
+      "tri_pairs": 6
+    },
+    {
+      "where": "WP007_Perimeter_Coping<->WP008_Landing_Stair",
+      "tri_pairs": 6
+    },
+    {
+      "where": "WP007_Perimeter_Coping<->WP008_Main_Stair",
+      "tri_pairs": 6
+    },
+    {
+      "where": "WP007_Shore_South<->WP008_Main_Stair",
+      "tri_pairs": 5
+    },
+    {
+      "where": "WP007_Outer_Walls<->WP007_Shore_East",
+      "tri_pairs": 3
+    },
+    {
+      "where": "WP007_Outer_Walls<->WP007_Shore_North",
+      "tri_pairs": 3
+    },
+    {
+      "where": "WP007_Outer_Walls<->WP007_Shore_South",
+      "tri_pairs": 2
+    }
+  ]
+}

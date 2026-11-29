@@ -1,0 +1,427 @@
+{
+  "schema": "wp007_pool_interfaces_v1",
+  "version": "v03",
+  "unit": "m",
+  "marker_axes": "local +X travel/approach, +Z up in Blender",
+  "coordinate_map": "Godot local (x,z,-y); add world offset once",
+  "godot_world_offset": [
+    10.0,
+    0.0,
+    10.0
+  ],
+  "references": {
+    "slide_end": {
+      "blender_local_m": [
+        28.589098,
+        -10.3835411,
+        0.63
+      ],
+      "blender_forward": [
+        0.9992009,
+        0.0,
+        -0.039968
+      ],
+      "blender_up": [
+        0.039968,
+        0.0,
+        0.9992009
+      ],
+      "godot_local_m": [
+        28.589098,
+        0.63,
+        10.3835411
+      ],
+      "godot_local_forward": [
+        0.9992009,
+        -0.039968,
+        0.0
+      ],
+      "godot_local_up": [
+        0.039968,
+        0.9992009,
+        0.0
+      ],
+      "planned_godot_world_m": [
+        38.5890961,
+        0.63,
+        20.3835411
+      ],
+      "floor_or_target_datum_m": 0.63,
+      "inside_width_m": 1.5,
+      "export_in_glb": true,
+      "outlet_water_datum_m": 0,
+      "outer_width_m": 1.7
+    },
+    "landing_target": {
+      "blender_local_m": [
+        31.2390976,
+        -10.3835411,
+        0.0
+      ],
+      "blender_forward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "blender_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "godot_local_m": [
+        31.2390976,
+        0.0,
+        10.3835411
+      ],
+      "godot_local_forward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "godot_local_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "planned_godot_world_m": [
+        41.2390976,
+        0.0,
+        20.3835411
+      ],
+      "floor_or_target_datum_m": 0.0,
+      "inside_width_m": 1.5,
+      "export_in_glb": false,
+      "status": "QA target only; no trajectory or water simulation"
+    }
+  },
+  "anchors": {
+    "pool_main_entry_dry": {
+      "blender_local_m": [
+        31.1000004,
+        -26.6000004,
+        0.15
+      ],
+      "blender_forward": [
+        -1e-07,
+        0.9999999,
+        0.0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        31.1000004,
+        0.15,
+        26.6000004
+      ],
+      "godot_world_m": [
+        41.0999985,
+        0.15,
+        36.5999985
+      ],
+      "godot_forward": [
+        -1e-07,
+        0.0,
+        -0.9999999
+      ],
+      "godot_up": [
+        0,
+        1,
+        0
+      ],
+      "width_m": 2.792,
+      "elevation_m": 0.15,
+      "region": "main",
+      "export_in_glb": true
+    },
+    "pool_main_entry_wet": {
+      "blender_local_m": [
+        31.1000004,
+        -25.1499996,
+        -0.15
+      ],
+      "blender_forward": [
+        -1e-07,
+        0.9999999,
+        0.0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        31.1000004,
+        -0.15,
+        25.1499996
+      ],
+      "godot_world_m": [
+        41.0999985,
+        -0.15,
+        35.1500015
+      ],
+      "godot_forward": [
+        -1e-07,
+        0.0,
+        -0.9999999
+      ],
+      "godot_up": [
+        0,
+        1,
+        0
+      ],
+      "width_m": 2.792,
+      "elevation_m": -0.15,
+      "region": "main",
+      "export_in_glb": true
+    },
+    "pool_ladder_top": {
+      "blender_local_m": [
+        48.0,
+        -2.3,
+        0.15
+      ],
+      "blender_forward": [
+        -1e-07,
+        -0.9999999,
+        0.0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        48.0,
+        0.15,
+        2.3
+      ],
+      "godot_world_m": [
+        58.0,
+        0.15,
+        12.3000002
+      ],
+      "godot_forward": [
+        -1e-07,
+        0.0,
+        0.9999999
+      ],
+      "godot_up": [
+        0,
+        1,
+        0
+      ],
+      "width_m": 0.6,
+      "elevation_m": 0.15,
+      "region": "main",
+      "export_in_glb": true
+    },
+    "pool_ladder_bottom": {
+      "blender_local_m": [
+        48.0,
+        -3.6199999,
+        -1.12
+      ],
+      "blender_forward": [
+        -1e-07,
+        0.9999999,
+        0.0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        48.0,
+        -1.12,
+        3.6199999
+      ],
+      "godot_world_m": [
+        58.0,
+        -1.12,
+        13.6199999
+      ],
+      "godot_forward": [
+        -1e-07,
+        0.0,
+        -0.9999999
+      ],
+      "godot_up": [
+        0,
+        1,
+        0
+      ],
+      "width_m": 0.6,
+      "elevation_m": -1.12,
+      "region": "main",
+      "export_in_glb": true
+    },
+    "landing_exit_wet": {
+      "blender_local_m": [
+        32.2599983,
+        -17.1499996,
+        -1.5
+      ],
+      "blender_forward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        32.2599983,
+        -1.5,
+        17.1499996
+      ],
+      "godot_world_m": [
+        42.2599983,
+        -1.5,
+        27.1499996
+      ],
+      "godot_forward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "godot_up": [
+        0,
+        1,
+        0
+      ],
+      "width_m": 1.832,
+      "elevation_m": -1.5,
+      "region": "landing",
+      "export_in_glb": true
+    },
+    "landing_exit_dry": {
+      "blender_local_m": [
+        26.7000008,
+        -17.1499996,
+        0.15
+      ],
+      "blender_forward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        26.7000008,
+        0.15,
+        17.1499996
+      ],
+      "godot_world_m": [
+        36.7000008,
+        0.15,
+        27.1499996
+      ],
+      "godot_forward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "godot_up": [
+        0,
+        1,
+        0
+      ],
+      "width_m": 1.832,
+      "elevation_m": 0.15,
+      "region": "landing",
+      "export_in_glb": true
+    },
+    "pool_main_water_ref": {
+      "blender_local_m": [
+        47.0,
+        -14.0,
+        0.0
+      ],
+      "blender_forward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        47.0,
+        0.0,
+        14.0
+      ],
+      "godot_world_m": [
+        57.0,
+        0.0,
+        24.0
+      ],
+      "godot_forward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "godot_up": [
+        0,
+        1,
+        0
+      ],
+      "width_m": 0,
+      "elevation_m": 0.0,
+      "region": "main",
+      "export_in_glb": false
+    },
+    "landing_water_ref": {
+      "blender_local_m": [
+        33.0,
+        -13.5,
+        0.0
+      ],
+      "blender_forward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "blender_up": [
+        0,
+        0,
+        1
+      ],
+      "godot_local_m": [
+        33.0,
+        0.0,
+        13.5
+      ],
+      "godot_world_m": [
+        43.0,
+        0.0,
+        23.5
+      ],
+      "godot_forward": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "godot_up": [
+        0,
+        1,
+        0
+      ],
+      "width_m": 0,
+      "elevation_m": 0.0,
+      "region": "landing",
+      "export_in_glb": false
+    }
+  }
+}
