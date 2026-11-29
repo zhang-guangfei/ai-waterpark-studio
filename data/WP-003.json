@@ -1,13 +1,13 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-003",
-  "status": "restoration-draft-unverified",
+  "status": "rejected-restoration-draft",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
   "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "折返楼梯",
   "observed": "全景可见四个交替斜梯段、三个折返平台，位于塔楼可见左前侧；方向须相对滑道及池岸配准。",
-  "unknown": "世界方位、每段实际起终点与塔台接口；试移5.2m仅为候选。",
+  "unknown": "制作人再次指出灰盒错误；原图未标世界北向。需要由全景可见的外露四段折返路线、三处左右交替平台、近池地面入口、塔顶连接与滑道相对关系重新配准，不再采用向北平移5.2m作为修复。",
   "variants": {
     "old": [
       {
@@ -1549,7 +1549,61 @@
     ]
   },
   "variant_roles": {
-    "concept": "唯一视觉目标下的未核实几何草案；不得直接用于Blender",
+    "concept": "已被制作人否决的旧试排，保留诊断，不得作为新设计参考导出",
     "old": "历史参数简化复现；禁止作为设计依据"
+  },
+  "reference_trace": {
+    "source": "concept/overview/全景概念图-v02.png",
+    "image_size_px": [
+      1672,
+      941
+    ],
+    "type": "人工视觉近似描线，仅为二维观察，非三维坐标或测量",
+    "flights": [
+      {
+        "flight": 1,
+        "start_px": [
+          474,
+          620
+        ],
+        "end_px": [
+          350,
+          503
+        ]
+      },
+      {
+        "flight": 2,
+        "start_px": [
+          373,
+          473.5
+        ],
+        "end_px": [
+          489,
+          419.5
+        ]
+      },
+      {
+        "flight": 3,
+        "start_px": [
+          468,
+          390.5
+        ],
+        "end_px": [
+          319.5,
+          317
+        ]
+      },
+      {
+        "flight": 4,
+        "start_px": [
+          351,
+          295
+        ],
+        "end_px": [
+          467.5,
+          213.5
+        ]
+      }
+    ]
   }
 }
