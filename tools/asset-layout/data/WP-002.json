@@ -1,13 +1,13 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-002",
-  "status": "restoration-draft-unverified",
+  "status": "stair-interface-recheck",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
   "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "塔楼主体",
   "observed": "全景中灰色柱梁、蓝色屋顶、黄色平台边。塔与楼梯分离出图。",
-  "unknown": "真实主体边界与各楼梯连接待核，不把候选柱位当已批准结构。",
+  "unknown": "保留主体代理，移除过时楼梯支撑代理；待依据新梯段设计连接和支撑，不代表实际塔楼结构修改。",
   "variants": {
     "old": [
       {
@@ -297,58 +297,6 @@
         ],
         "color": 11976132,
         "part": "main-columns"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          0.16000000000000003,
-          0.52,
-          8.170000000000002,
-          8.530000000000001,
-          0,
-          7.18
-        ],
-        "color": 11976132,
-        "part": "stair-support-proxy"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          0.16000000000000003,
-          0.52,
-          4.659999999999999,
-          5.019999999999999,
-          0,
-          7.18
-        ],
-        "color": 11976132,
-        "part": "stair-support-proxy"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          8.3,
-          8.66,
-          4.04,
-          4.3999999999999995,
-          0,
-          4.68
-        ],
-        "color": 11976132,
-        "part": "stair-support-proxy"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          8.3,
-          8.66,
-          8.14,
-          8.5,
-          0,
-          4.68
-        ],
-        "color": 11976132,
-        "part": "stair-support-proxy"
       }
     ]
   },
