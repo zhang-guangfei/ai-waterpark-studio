@@ -1,13 +1,13 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-002",
-  "status": "tower-graybox-v06-review",
+  "status": "tower-graybox-v06.1-review",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
   "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
   "name": "塔楼主体",
   "observed": "全景中灰色柱梁、蓝色屋顶、黄色平台边。塔与楼梯分离出图。",
-  "unknown": "屋顶挑檐、层叠高度、柱截面和支撑位置为新试排；需全景同视角核对及玩家净空检查。顶层10m、滑道入口和平台平面保持。",
+  "unknown": "屋顶挑檐、层叠高度、柱截面和支撑位置为新试排；需全景同视角核对及玩家净空检查。顶层10m、滑道入口和平台平面保持。 V06.1：原归入WP-002的六根平台支撑实际位于WP-003三个楼梯平台下方，已改归WP-003白模支撑子组件，避免资产归属混乱。",
   "variants": {
     "old": [
       {
@@ -336,84 +336,6 @@
         ],
         "color": 12106169,
         "part": "main-columns"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          0.38,
-          0.9,
-          12.04,
-          12.56,
-          0,
-          2.18
-        ],
-        "color": 12106169,
-        "part": "landing-1-support"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          1.69,
-          2.21,
-          12.04,
-          12.56,
-          0,
-          2.18
-        ],
-        "color": 12106169,
-        "part": "landing-1-support"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          7.59,
-          8.21,
-          9.34,
-          9.96,
-          0,
-          4.68
-        ],
-        "color": 12106169,
-        "part": "landing-2-support"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          7.59,
-          8.21,
-          12.54,
-          13.16,
-          0,
-          4.68
-        ],
-        "color": 12106169,
-        "part": "landing-2-support"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          0.31,
-          0.93,
-          6.84,
-          7.46,
-          0,
-          7.18
-        ],
-        "color": 12106169,
-        "part": "landing-3-support"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          0.31,
-          0.93,
-          10.09,
-          10.71,
-          0,
-          7.18
-        ],
-        "color": 12106169,
-        "part": "landing-3-support"
       }
     ]
   },
@@ -421,47 +343,19 @@
     "concept": "依据全景修改屋顶与柱体比例、增加新楼梯平台支撑的灰盒V06草案，未验收",
     "old": "历史参数简化复现；禁止作为设计依据"
   },
-  "revision": "V06",
+  "revision": "V06.1",
   "geometry_checks": {
     "tower_stair_positive_aabb_overlap": [],
-    "landing_supports": [
-      {
-        "part": "landing-1-support",
-        "touchesUnderside": true,
-        "insidePlan": true
-      },
-      {
-        "part": "landing-1-support",
-        "touchesUnderside": true,
-        "insidePlan": true
-      },
-      {
-        "part": "landing-2-support",
-        "touchesUnderside": true,
-        "insidePlan": true
-      },
-      {
-        "part": "landing-2-support",
-        "touchesUnderside": true,
-        "insidePlan": true
-      },
-      {
-        "part": "landing-3-support",
-        "touchesUnderside": true,
-        "insidePlan": true
-      },
-      {
-        "part": "landing-3-support",
-        "touchesUnderside": true,
-        "insidePlan": true
-      }
-    ],
+    "landing_supports": [],
     "slide_entry_preserved": [
       12,
       10,
       5.4
     ],
     "deck_top": 10,
-    "roof_max_y": 13.05
+    "roof_max_y": 13.05,
+    "landing_supports_reassigned_to": "WP-003",
+    "landing_support_count": 6,
+    "main_tower_column_count": 6
   }
 }

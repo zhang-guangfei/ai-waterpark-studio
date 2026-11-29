@@ -1,7 +1,7 @@
 {
   "schema": "asset-graybox-draft-v03",
   "asset_id": "WP-003",
-  "status": "producer-approved-graybox-route-whitebox-draft",
+  "status": "producer-approved-graybox-whitebox-draft-v02",
   "units": "m",
   "coordinates": "Three.js X east, Y up, Z south",
   "source": "唯一视觉基准：concept/overview/全景概念图-v02.png；历史参数只作偏差对照；concept 为尚未验证的还原草案",
@@ -1675,24 +1675,23 @@
           ],
           [
             3.92,
+            2.5
+          ],
+          [
+            3.92,
             2.18
           ],
           [
-            0.50176,
-            0
-          ],
-          [
             0,
-            0
+            -0.32
           ]
         ],
-        "color": 15000542,
+        "color": 14934748,
         "part": "flight-1",
         "risers": 15,
-        "intermediate_treads": 14,
+        "treads": 14,
         "rise_m": 0.16666666666666666,
-        "tread_m": 0.28,
-        "landing_riser_m": 0.16666666666666666
+        "tread_m": 0.28000000000000014
       },
       {
         "kind": "stair-prism",
@@ -1821,6 +1820,10 @@
           ],
           [
             3.92,
+            2.5
+          ],
+          [
+            3.92,
             2.18
           ],
           [
@@ -1828,13 +1831,12 @@
             -0.32
           ]
         ],
-        "color": 15000542,
+        "color": 14934748,
         "part": "flight-2",
         "risers": 15,
-        "intermediate_treads": 14,
+        "treads": 14,
         "rise_m": 0.16666666666666666,
-        "tread_m": 0.28,
-        "landing_riser_m": 0.16666666666666666
+        "tread_m": 0.28
       },
       {
         "kind": "stair-prism",
@@ -1963,6 +1965,10 @@
           ],
           [
             3.92,
+            2.5
+          ],
+          [
+            3.92,
             2.18
           ],
           [
@@ -1970,13 +1976,12 @@
             -0.32
           ]
         ],
-        "color": 15000542,
+        "color": 14934748,
         "part": "flight-3",
         "risers": 15,
-        "intermediate_treads": 14,
+        "treads": 14,
         "rise_m": 0.16666666666666666,
-        "tread_m": 0.28,
-        "landing_riser_m": 0.16666666666666666
+        "tread_m": 0.28
       },
       {
         "kind": "stair-prism",
@@ -2105,6 +2110,10 @@
           ],
           [
             3.92,
+            2.5
+          ],
+          [
+            3.92,
             2.18
           ],
           [
@@ -2112,13 +2121,12 @@
             -0.32
           ]
         ],
-        "color": 15000542,
+        "color": 14934748,
         "part": "flight-4",
         "risers": 15,
-        "intermediate_treads": 14,
+        "treads": 14,
         "rise_m": 0.16666666666666666,
-        "tread_m": 0.28,
-        "landing_riser_m": 0.16666666666666666
+        "tread_m": 0.28
       },
       {
         "kind": "box",
@@ -2128,22 +2136,9 @@
           11.5,
           13.5,
           2.18,
-          2.38
-        ],
-        "color": 13750474,
-        "part": "landing-1"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          0.25,
-          2.4,
-          11.5,
-          13.5,
-          2.38,
           2.5
         ],
-        "color": 15000542,
+        "color": 13947854,
         "part": "landing-1"
       },
       {
@@ -2154,22 +2149,9 @@
           9,
           13.5,
           4.68,
-          4.88
-        ],
-        "color": 13750474,
-        "part": "landing-2"
-      },
-      {
-        "kind": "box",
-        "bounds": [
-          6.32,
-          8.72,
-          9,
-          13.5,
-          4.88,
           5
         ],
-        "color": 15000542,
+        "color": 13947854,
         "part": "landing-2"
       },
       {
@@ -2180,23 +2162,166 @@
           6.5,
           11,
           7.18,
-          7.38
+          7.5
         ],
-        "color": 13750474,
+        "color": 13947854,
         "part": "landing-3"
       },
       {
         "kind": "box",
         "bounds": [
-          0,
-          2.4,
-          6.5,
-          11,
-          7.38,
-          7.5
+          0.38,
+          0.9,
+          12.040000000000001,
+          12.56,
+          0.18,
+          2.18
         ],
-        "color": 15000542,
-        "part": "landing-3"
+        "color": 12106169,
+        "part": "landing-1-support-columns"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          0.19,
+          1.09,
+          11.850000000000001,
+          12.75,
+          0,
+          0.18
+        ],
+        "color": 12961218,
+        "part": "landing-1-support-bases"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          1.69,
+          2.21,
+          12.040000000000001,
+          12.56,
+          0.18,
+          2.18
+        ],
+        "color": 12106169,
+        "part": "landing-1-support-columns"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          1.5,
+          2.4,
+          11.850000000000001,
+          12.75,
+          0,
+          0.18
+        ],
+        "color": 12961218,
+        "part": "landing-1-support-bases"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          7.590000000000001,
+          8.21,
+          9.34,
+          9.96,
+          0.18,
+          4.68
+        ],
+        "color": 12106169,
+        "part": "landing-2-support-columns"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          7.45,
+          8.35,
+          9.200000000000001,
+          10.1,
+          0,
+          0.18
+        ],
+        "color": 12961218,
+        "part": "landing-2-support-bases"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          7.590000000000001,
+          8.21,
+          12.54,
+          13.16,
+          0.18,
+          4.68
+        ],
+        "color": 12106169,
+        "part": "landing-2-support-columns"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          7.45,
+          8.35,
+          12.4,
+          13.299999999999999,
+          0,
+          0.18
+        ],
+        "color": 12961218,
+        "part": "landing-2-support-bases"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          0.31,
+          0.9299999999999999,
+          6.840000000000001,
+          7.46,
+          0.18,
+          7.18
+        ],
+        "color": 12106169,
+        "part": "landing-3-support-columns"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          0.16999999999999998,
+          1.07,
+          6.7,
+          7.6000000000000005,
+          0,
+          0.18
+        ],
+        "color": 12961218,
+        "part": "landing-3-support-bases"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          0.31,
+          0.9299999999999999,
+          10.09,
+          10.71,
+          0.18,
+          7.18
+        ],
+        "color": 12106169,
+        "part": "landing-3-support-columns"
+      },
+      {
+        "kind": "box",
+        "bounds": [
+          0.16999999999999998,
+          1.07,
+          9.950000000000001,
+          10.85,
+          0,
+          0.18
+        ],
+        "color": 12961218,
+        "part": "landing-3-support-bases"
       }
     ]
   },
@@ -2413,16 +2538,29 @@
       ]
     }
   },
-  "whitebox_status": "未验收，保留V05灰盒全部几何与确认路线；实体踏步、连续斜底板与分层平台，栏杆/支撑由WP004/002负责。",
+  "whitebox_status": "V02未验收：保留制作人确认的V05路线和灰盒数组；修正踏步剖面并把六根平台支撑柱归入楼梯资产。栏杆独立由WP-004负责。",
   "whitebox_checks": {
     "flights": 4,
     "landings": 3,
+    "support_posts": 6,
+    "support_base_plates": 6,
     "graybox_byte_equivalent": true,
+    "risers_per_flight": 15,
+    "treads_per_flight": 14,
     "profile_positive_area": [
-      1.1741184000000011,
+      1.254400000000001,
       1.254400000000001,
       1.254400000000001,
       1.254400000000001
+    ],
+    "route": [
+      "N",
+      "right-90",
+      "E",
+      "left-180",
+      "W",
+      "right-180",
+      "E"
     ]
   }
 }
